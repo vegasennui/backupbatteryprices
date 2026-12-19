@@ -7,5 +7,5 @@ export const SITE = {
   tagline: 'Home backup battery prices, compared per kWh.',
   // Google Analytics measurement ID (G-...). Empty means no analytics at all; the privacy
   // page follows this setting by itself.
-  gaMeasurementId: '',
+  gaMeasurementId: 'G-Y963LQFCV7',
 };
