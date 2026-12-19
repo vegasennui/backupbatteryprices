@@ -87,7 +87,7 @@ li { margin-bottom: 6px; }
 .tabs button { font: inherit; font-size: 0.92rem; padding: 6px 12px; border: 1px solid #b9c3d6; border-radius: 7px; background: var(--card); color: var(--ink); cursor: pointer; }
 .tabs button[aria-pressed="true"] { background: var(--night); border-color: var(--night); color: #fff; }
 .tabs [data-count] { opacity: 0.75; font-variant-numeric: tabular-nums; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 table { border-collapse: collapse; width: 100%; background: var(--card); font-variant-numeric: tabular-nums; }
 caption { text-align: left; color: var(--ink-2); font-size: 0.92rem; padding-bottom: 8px; background: var(--bg); }
 th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -182,6 +182,16 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 @media (max-width: 960px) {
   .site-header nav { width: 100%; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
   .footer-nav { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+}
+/* Tablets and half-width windows: a tighter table, so the store buttons stay in view. */
+@media (min-width: 761px) and (max-width: 1080px) {
+  .offers th, .offers td { padding: 10px 8px; }
+  .offers .c-name { min-width: 165px; }
+  .offers .c-per b { font-size: 1.15rem; }
+  .offers .c-per .unit { display: none; }
+  .offers .btn { padding: 8px 10px; font-size: 0.88rem; }
+  .offers .cells { width: calc(var(--n) * 4px); background: repeating-linear-gradient(90deg, var(--bar) 0 3px, transparent 3px 4px); }
+  .offers .is-out .cells { background: repeating-linear-gradient(90deg, var(--bar-muted) 0 3px, transparent 3px 4px); }
 }
 @media (max-width: 760px) {
   html { scroll-padding-top: 110px; }
