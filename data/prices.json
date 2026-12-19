@@ -1,0 +1,611 @@
+{
+ "ecoflow": {
+  "checkedAt": "2026-12-19T22:54:37.126Z",
+  "items": {
+   "river-3-plus-eb300": {
+    "price": 149,
+    "available": true,
+    "v": 41636536942665
+   },
+   "river-3-plus-eb600": {
+    "price": 249,
+    "available": false,
+    "v": 41636546216009
+   },
+   "delta-3-eb": {
+    "price": 389,
+    "available": false,
+    "v": 41631849971785
+   },
+   "delta-3-max-plus-eb": {
+    "price": 899,
+    "available": false,
+    "v": 55069632790601
+   },
+   "delta-2-max-eb": {
+    "price": 899,
+    "available": false,
+    "v": 40954813448265
+   },
+   "delta-pro-3-eb": {
+    "price": 1899,
+    "available": false,
+    "v": 41385808199753
+   },
+   "delta-pro-ultra-eb": {
+    "price": 2399,
+    "available": true,
+    "v": 54732348719177
+   },
+   "titan-battery": {
+    "price": 2299,
+    "available": true,
+    "v": 55913100542025
+   },
+   "titan-5000-classic": {
+    "price": 2399,
+    "available": true,
+    "v": 55913028878409
+   },
+   "titan-5000-classic-10": {
+    "price": 4699,
+    "available": true,
+    "v": 55913028911177
+   },
+   "titan-5000": {
+    "price": 3199,
+    "available": true,
+    "v": 55912975138889,
+    "later": true
+   },
+   "titan-5000-10": {
+    "price": 5029,
+    "available": true,
+    "v": 55912975171657,
+    "later": true
+   },
+   "titan-5000-10-panel": {
+    "price": 6169,
+    "available": true,
+    "v": 67791660744777,
+    "later": true
+   },
+   "titan-5000-plus": {
+    "price": 3699,
+    "available": true,
+    "v": 55912999944265,
+    "later": true
+   },
+   "titan-5000-plus-10": {
+    "price": 5799,
+    "available": true,
+    "v": 55912999977033,
+    "later": true
+   },
+   "delta-pro-ultra": {
+    "price": 4399,
+    "available": true,
+    "v": 40758830071881,
+    "later": true
+   },
+   "delta-pro-ultra-12": {
+    "price": 6499,
+    "available": true,
+    "v": 41748275626057,
+    "later": true
+   },
+   "delta-pro-ultra-panel": {
+    "price": 5899,
+    "available": true,
+    "v": 40758830104649,
+    "later": true
+   },
+   "delta-pro-ultra-x": {
+    "price": 8199,
+    "available": true,
+    "v": 54714781171785,
+    "later": true
+   },
+   "delta-pro-ultra-x-panel": {
+    "price": 11199,
+    "available": true,
+    "v": 54714781204553,
+    "later": true
+   },
+   "delta-pro-ultra-x-24-panel": {
+    "price": 15599,
+    "available": true,
+    "v": 55651750969417,
+    "later": true
+   },
+   "delta-pro-3": {
+    "price": 2799,
+    "available": false,
+    "v": 41385721004105
+   },
+   "delta-pro-3-8": {
+    "price": 4698,
+    "available": false,
+    "v": 41385721036873
+   },
+   "delta-3-classic": {
+    "price": 529,
+    "available": true,
+    "v": 54691871227977
+   },
+   "delta-3": {
+    "price": 629,
+    "available": true,
+    "v": 54509168623689
+   },
+   "delta-3-plus": {
+    "price": 719,
+    "available": false,
+    "v": 41826182496329
+   },
+   "delta-3-max": {
+    "price": 949,
+    "available": true,
+    "v": 55917251526729
+   },
+   "delta-3-max-plus": {
+    "price": 1199,
+    "available": false,
+    "v": 55917273448521
+   },
+   "delta-3-ultra": {
+    "price": 1499,
+    "available": true,
+    "v": 55609357140041
+   },
+   "delta-3-ultra-plus": {
+    "price": 1699,
+    "available": false,
+    "v": 55612118532169
+   },
+   "delta-2-max": {
+    "price": 1049,
+    "available": false,
+    "v": 54615943512137
+   },
+   "kit-delta-3-ultra-plus": {
+    "price": 2399,
+    "available": false,
+    "v": 55612118630473
+   },
+   "kit-delta-3-max-plus": {
+    "price": 2049,
+    "available": false,
+    "v": 67899923562569
+   },
+   "kit-delta-2-max": {
+    "price": 1899,
+    "available": false,
+    "v": 55406927904841
+   },
+   "kit-delta-3-plus": {
+    "price": 1119,
+    "available": false,
+    "v": 41975891984457
+   },
+   "kit-delta-3": {
+    "price": 1029,
+    "available": true,
+    "v": 41631881297993
+   }
+  }
+ },
+ "jackery": {
+  "checkedAt": "2026-12-19T22:54:39.317Z",
+  "items": {
+   "battery-pack-1000-plus": {
+    "price": 599,
+    "available": false,
+    "v": 40229174313047
+   },
+   "battery-pack-2000-plus-v2": {
+    "price": 999,
+    "available": false,
+    "v": 44040604876887
+   },
+   "battery-pack-3600-plus": {
+    "price": 1499,
+    "available": false,
+    "v": 41939853606999
+   },
+   "battery-pack-5000-plus": {
+    "price": 2899,
+    "available": false,
+    "v": 41317176213591
+   },
+   "explorer-5000-plus": {
+    "price": 3499,
+    "available": false,
+    "v": 41336307482711
+   },
+   "explorer-5000-plus-10": {
+    "price": 6199,
+    "available": true,
+    "v": 41735674560599,
+    "later": true
+   },
+   "explorer-5000-plus-20": {
+    "price": 13489,
+    "available": true,
+    "v": 41647206531159,
+    "later": true
+   },
+   "homepower-3600-pro-max": {
+    "price": 2099,
+    "available": false,
+    "v": 43957143896151
+   },
+   "homepower-3600-pro-max-7": {
+    "price": 3509,
+    "available": false,
+    "v": 43957143928919
+   },
+   "homepower-3600-plus": {
+    "price": 1899,
+    "available": false,
+    "v": 41988733599831
+   },
+   "homepower-3600-plus-7": {
+    "price": 3309,
+    "available": false,
+    "v": 42158459781207
+   },
+   "homepower-2000-plus-v2": {
+    "price": 1199,
+    "available": false,
+    "v": 43957143240791
+   },
+   "homepower-2000-plus-v2-4": {
+    "price": 1889,
+    "available": true,
+    "v": 44231910391895,
+    "later": true
+   },
+   "explorer-2000-v2": {
+    "price": 999,
+    "available": true,
+    "v": 41585656365143
+   },
+   "homepower-1000-plus-v2": {
+    "price": 749,
+    "available": true,
+    "v": 44158064361559
+   },
+   "homepower-3000": {
+    "price": 1499,
+    "available": false,
+    "v": 41807913156695
+   },
+   "kit-homepower-1000-plus-v2": {
+    "price": 1499,
+    "available": false,
+    "v": 44190781833303
+   }
+  }
+ },
+ "bluetti": {
+  "checkedAt": "2026-12-19T22:54:44.692Z",
+  "items": {
+   "b300k-apex": {
+    "price": 1199,
+    "available": true,
+    "v": 47262756896987
+   },
+   "b300k-ac": {
+    "price": 1199,
+    "available": true,
+    "v": 45943077208283
+   },
+   "b300k-ac500": {
+    "price": 1249,
+    "available": true,
+    "v": 47857215930587
+   },
+   "b500k-apex-2": {
+    "price": 3998,
+    "available": true,
+    "v": 48005064327387
+   },
+   "b500k-ac": {
+    "price": 1999,
+    "available": true,
+    "v": 47914931847387
+   },
+   "b500k-ac500": {
+    "price": 2049,
+    "available": true,
+    "v": 47914932928731
+   },
+   "bc200": {
+    "price": 899,
+    "available": true,
+    "v": 48876303941851
+   },
+   "apex-300": {
+    "price": 1699,
+    "available": false,
+    "v": 47351562174683
+   },
+   "apex-300-b300k": {
+    "price": 2799,
+    "available": false,
+    "v": 47351725687003
+   },
+   "apex-300-b500k": {
+    "price": 3699,
+    "available": false,
+    "v": 47914967859419
+   },
+   "apex-200": {
+    "price": 1399,
+    "available": true,
+    "v": 50933675655387
+   },
+   "apex-200-b300k": {
+    "price": 2599,
+    "available": true,
+    "v": 50988785172699
+   },
+   "apex-200-2b300k": {
+    "price": 3699,
+    "available": true,
+    "v": 50988790874331
+   },
+   "fridgepower": {
+    "price": 949,
+    "available": true,
+    "v": 48862781210843
+   },
+   "fridgepower-bc200": {
+    "price": 1799,
+    "available": true,
+    "v": 48876295160027
+   },
+   "fridgepower-3bc200": {
+    "price": 3396,
+    "available": true,
+    "v": 48876301091035
+   },
+   "energypro-6k": {
+    "price": 4849,
+    "available": true,
+    "v": 47701556625627
+   },
+   "energypro-6k-2": {
+    "price": 9099,
+    "available": true,
+    "v": 47701570781403
+   },
+   "energypro-13k-2": {
+    "price": 7919,
+    "available": true,
+    "v": 48481277214939
+   },
+   "energypro-13k-4": {
+    "price": 11879,
+    "available": true,
+    "v": 48481390526683
+   },
+   "elite-100-mini": {
+    "price": 399,
+    "available": true,
+    "v": 49212162277595
+   },
+   "elite-200-mini": {
+    "price": 899,
+    "available": true,
+    "v": 51070774477019
+   },
+   "elite-300": {
+    "price": 1299,
+    "available": true,
+    "v": 48309260058843
+   },
+   "elite-400": {
+    "price": 1499,
+    "available": false,
+    "v": 47915195498715
+   }
+  }
+ },
+ "goalzero": {
+  "checkedAt": "2026-12-19T22:54:50.074Z",
+  "items": {
+   "tank-pro-4000": {
+    "price": 1999.95,
+    "available": true,
+    "v": 43238379716777
+   },
+   "yeti-tank-v3": {
+    "price": 224.89,
+    "available": true,
+    "v": 44735588106409
+   },
+   "yeti-pro-4000": {
+    "price": 3999.95,
+    "available": false,
+    "v": 43235373580457
+   },
+   "yeti-pro-8000": {
+    "price": 5998.95,
+    "available": false,
+    "v": 43249522409641
+   },
+   "haven-8": {
+    "price": 6998.95,
+    "available": false,
+    "v": 43241403842729
+   },
+   "haven-20": {
+    "price": 12998.95,
+    "available": false,
+    "v": 43241411608745
+   },
+   "yeti-1500": {
+    "price": 1499.95,
+    "available": true,
+    "v": 46769951080617
+   }
+  }
+ },
+ "litime": {
+  "checkedAt": "2026-12-19T22:54:55.648Z",
+  "items": {
+   "lt-12-100": {
+    "price": 335.99,
+    "available": true,
+    "v": 43673498714332
+   },
+   "lt-12-100-g24": {
+    "price": 319.99,
+    "available": true,
+    "v": 44199844544732
+   },
+   "lt-12-100-g24-bt": {
+    "price": 365.99,
+    "available": true,
+    "v": 44829355016412
+   },
+   "lt-12-100-4": {
+    "price": 1303.64,
+    "available": true,
+    "v": 43673498812636
+   },
+   "lt-12-200-bt": {
+    "price": 519.99,
+    "available": true,
+    "v": 45632552435932
+   },
+   "lt-12-230": {
+    "price": 569.99,
+    "available": true,
+    "v": 43846095339740
+   },
+   "lt-12-300": {
+    "price": 599.99,
+    "available": false,
+    "v": 43673520341212
+   },
+   "lt-12-320": {
+    "price": 829.99,
+    "available": true,
+    "v": 46648243912924
+   },
+   "lt-12-460": {
+    "price": 1079.99,
+    "available": true,
+    "v": 44069497929948
+   },
+   "lt-24-100": {
+    "price": 519.99,
+    "available": true,
+    "v": 43673534202076
+   },
+   "lt-24-230": {
+    "price": 1079.99,
+    "available": true,
+    "v": 44068628103388
+   },
+   "lt-48-100": {
+    "price": 799.99,
+    "available": false,
+    "v": 44081522082012
+   },
+   "lt-48-100-rack": {
+    "price": 1099.99,
+    "available": true,
+    "v": 46714048151772
+   },
+   "lt-48-100-com": {
+    "price": 1097.99,
+    "available": true,
+    "v": 46901333983452
+   }
+  }
+ },
+ "redodo": {
+  "checkedAt": "2026-12-19T22:54:57.812Z",
+  "items": {
+   "rd-12-100": {
+    "price": 242.99,
+    "available": true,
+    "v": 41413894471770
+   },
+   "rd-12-100-low": {
+    "price": 242.99,
+    "available": true,
+    "v": 41538217672794
+   },
+   "rd-12-100-g24": {
+    "price": 249.99,
+    "available": true,
+    "v": 41540727144538
+   },
+   "rd-12-100-g24-bt": {
+    "price": 259.99,
+    "available": true,
+    "v": 41413897912410
+   },
+   "rd-12-100-heat": {
+    "price": 259.99,
+    "available": true,
+    "v": 41538219180122
+   },
+   "rd-12-100-4": {
+    "price": 952.52,
+    "available": true,
+    "v": 40120120344666
+   },
+   "rd-12-200": {
+    "price": 449.99,
+    "available": true,
+    "v": 41540749525082
+   },
+   "rd-12-200-mini": {
+    "price": 557.99,
+    "available": true,
+    "v": 67809094139994
+   },
+   "rd-12-300": {
+    "price": 599.99,
+    "available": false,
+    "v": 40198906904666
+   },
+   "rd-12-320": {
+    "price": 639.99,
+    "available": true,
+    "v": 42530598125658
+   },
+   "rd-12-410": {
+    "price": 929.99,
+    "available": true,
+    "v": 40198907723866
+   },
+   "rd-24-100": {
+    "price": 422.99,
+    "available": true,
+    "v": 41403266007130
+   },
+   "rd-24-200": {
+    "price": 859.99,
+    "available": true,
+    "v": 40128115671130
+   },
+   "rd-48-100": {
+    "price": 836.99,
+    "available": true,
+    "v": 41750779363418
+   },
+   "rd-48-100-2": {
+    "price": 1623.76,
+    "available": true,
+    "v": 41750779396186
+   }
+  }
+ }
+}

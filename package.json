@@ -1,0 +1,13 @@
+{
+  "name": "backupbatteryprices",
+  "private": true,
+  "type": "module",
+  "description": "Static price comparison site for home backup batteries, ranked by price per kWh.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "collect": "node src/collect.js",
+    "build": "node src/build.js",
+    "serve": "node src/serve.js",
+    "test": "node --test"
+  }
+}

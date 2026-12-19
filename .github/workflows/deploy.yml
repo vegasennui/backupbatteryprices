@@ -1,0 +1,97 @@
+# Builds and publishes backupbatteryprices.com to GitHub Pages.
+# Runs on every push, every morning, and on demand from the Actions tab.
+name: Refresh prices and deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '43 12 * * *'   # daily, 12:43 UTC (4:43 am Pacific)
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit refreshed prices back to the repo
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      prices: ${{ steps.prices.outcome }}
+    steps:
+      # The branch tip, not the pushed commit: if this run waited behind a price
+      # refresh, it must build with the prices that refresh just saved.
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - run: node --test
+
+      - name: Read prices
+        id: prices
+        if: github.event_name != 'push'   # code pushes rebuild from saved prices
+        continue-on-error: true   # a store that can't be read keeps its old prices
+        run: node src/collect.js
+
+      - run: node src/build.js
+
+      - name: Save refreshed prices
+        continue-on-error: true   # never block the deploy over a git race
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh prices $(date -u +%Y-%m-%d)"
+          # Someone may have pushed meanwhile: replay on top, fresh prices win.
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # The site still deploys when a store can't be read, so fail here to get GitHub's email
+  # before that store's prices expire at 72 hours.
+  stores-ok:
+    needs: [build, deploy]
+    if: needs.build.outputs.prices == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "At least one store could not be read. See 'Read prices' in the build job."
+          exit 1
+
+  # After code changes, tell IndexNow search engines (Bing and others) about the pages.
+  indexnow:
+    needs: deploy
+    if: github.event_name == 'push' && !startsWith(github.event.head_commit.message, 'Refresh')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node src/indexnow.js
+        continue-on-error: true
