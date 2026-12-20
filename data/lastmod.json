@@ -1,19 +1,19 @@
 {
  "/": {
-  "hash": "e01258755ac9b807",
-  "date": "2026-12-19"
+  "hash": "3c875e5ae8b05d11",
+  "date": "2026-12-20"
  },
  "/expansion-batteries/": {
   "hash": "2eac6817f017254f",
   "date": "2026-12-19"
  },
  "/whole-home-battery-backup/": {
-  "hash": "4a997ac140293ccb",
-  "date": "2026-12-19"
+  "hash": "f43e5782d503024f",
+  "date": "2026-12-20"
  },
  "/in-stock/": {
-  "hash": "523265765fcb1bf3",
-  "date": "2026-12-19"
+  "hash": "e1cc8e44f434996c",
+  "date": "2026-12-20"
  },
  "/battery-compatibility/": {
   "hash": "2a338076d7f1d4d6",
@@ -60,24 +60,24 @@
   "date": "2026-12-19"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "6fdaacdb7c862f97",
-  "date": "2026-12-19"
+  "hash": "b52989de1aa6713c",
+  "date": "2026-12-20"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "98777ede4dfccf29",
-  "date": "2026-12-19"
+  "hash": "79ed9bce1ad14266",
+  "date": "2026-12-20"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "f42eaa0949d243e1",
-  "date": "2026-12-19"
+  "hash": "a0b40e6d085f134b",
+  "date": "2026-12-20"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
-  "hash": "92024ec955f7a062",
-  "date": "2026-12-19"
+  "hash": "c43fb8bc1cdff597",
+  "date": "2026-12-20"
  },
  "/lifepo4-batteries/": {
   "hash": "62b4374c7529f5ca",

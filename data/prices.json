@@ -1,6 +1,6 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-19T23:06:18.107Z",
+  "checkedAt": "2026-12-20T17:29:29.038Z",
   "items": {
    "river-3-plus-eb300": {
     "price": 149,
@@ -196,7 +196,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-19T23:06:20.319Z",
+  "checkedAt": "2026-12-20T17:29:31.299Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -289,7 +289,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-19T23:06:25.674Z",
+  "checkedAt": "2026-12-20T17:29:36.701Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -367,17 +367,17 @@
     "v": 48876295160027
    },
    "fridgepower-3bc200": {
-    "price": 3396,
+    "price": 3696,
     "available": true,
     "v": 48876301091035
    },
    "energypro-6k": {
-    "price": 4849,
+    "price": 5860,
     "available": true,
     "v": 47701556625627
    },
    "energypro-6k-2": {
-    "price": 9099,
+    "price": 7099,
     "available": true,
     "v": 47701570781403
    },
@@ -397,7 +397,7 @@
     "v": 49212162277595
    },
    "elite-200-mini": {
-    "price": 899,
+    "price": 849,
     "available": true,
     "v": 51070774477019
    },
@@ -414,7 +414,7 @@
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-19T23:06:31.021Z",
+  "checkedAt": "2026-12-20T17:29:42.245Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -454,7 +454,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-19T23:06:36.598Z",
+  "checkedAt": "2026-12-20T17:29:47.823Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -529,7 +529,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-19T23:06:38.903Z",
+  "checkedAt": "2026-12-20T17:29:50.171Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
