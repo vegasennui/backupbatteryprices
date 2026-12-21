@@ -1,26 +1,26 @@
 {
  "/": {
-  "hash": "976c4d63eccec28e",
+  "hash": "b23547831a26fade",
   "date": "2026-12-21"
  },
  "/expansion-batteries/": {
-  "hash": "3d4b50f74c71da68",
+  "hash": "16e1ec64d1f1219c",
   "date": "2026-12-21"
  },
  "/whole-home-battery-backup/": {
-  "hash": "561edf657220e425",
+  "hash": "1d1f9883d9d29906",
   "date": "2026-12-21"
  },
  "/in-stock/": {
-  "hash": "1541e54a6a75b02c",
+  "hash": "980a67a7666ab0ea",
   "date": "2026-12-21"
  },
  "/battery-compatibility/": {
-  "hash": "fc20ca25351932e4",
+  "hash": "1389d27138de8b7b",
   "date": "2026-12-21"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "29adf2b0e57150b1",
+  "hash": "9c3fa6959de679f8",
   "date": "2026-12-21"
  },
  "/jackery-battery-pack/": {
@@ -44,7 +44,7 @@
   "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-jackery-5000-plus/": {
-  "hash": "02002cf8c609c644",
+  "hash": "a4e5057dec771330",
   "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-delta-pro-ultra/": {
@@ -52,11 +52,11 @@
   "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-plus-vs-classic/": {
-  "hash": "57539d145cfd920b",
+  "hash": "5e7517776fc3dbb9",
   "date": "2026-12-21"
  },
  "/compare/apex-300-vs-delta-pro-3/": {
-  "hash": "015373217444a53f",
+  "hash": "a1c49e47a7cdf8c9",
   "date": "2026-12-21"
  },
  "/compare/b300k-vs-b500k/": {
@@ -64,7 +64,7 @@
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "d822b91fb40eb1e5",
+  "hash": "59113709e59408d7",
   "date": "2026-12-21"
  },
  "/guides/usable-capacity/": {
@@ -72,19 +72,19 @@
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "7c6c3403f1b42c5d",
+  "hash": "0b69700795951a67",
   "date": "2026-12-21"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "5611f07586820c53",
+  "hash": "618cc3b08b1d09d9",
   "date": "2026-12-21"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
-  "hash": "d58089e7ec1bdd65",
+  "hash": "82c8ba87f0e52c53",
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/": {
-  "hash": "3d9323e367658bb3",
+  "hash": "47076231097a8da0",
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/12v-100ah/": {
@@ -92,7 +92,7 @@
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/12v-200ah/": {
-  "hash": "9d14be41c2f0eae7",
+  "hash": "426bad0e33f8eeab",
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/24v/": {
@@ -120,7 +120,7 @@
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "46b079b2f0a4e9ed",
-  "date": "2026-12-19"
+  "hash": "a1f5e5368cb7620c",
+  "date": "2026-12-21"
  }
 }

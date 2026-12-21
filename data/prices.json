@@ -1,6 +1,6 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-21T03:43:36.960Z",
+  "checkedAt": "2026-12-21T21:16:38.091Z",
   "items": {
    "river-3-plus-eb300": {
     "price": 149,
@@ -14,7 +14,7 @@
    },
    "delta-3-eb": {
     "price": 389,
-    "available": false,
+    "available": true,
     "v": 41631849971785
    },
    "delta-3-max-plus-eb": {
@@ -24,7 +24,7 @@
    },
    "delta-2-max-eb": {
     "price": 899,
-    "available": false,
+    "available": true,
     "v": 40954813448265
    },
    "delta-pro-3-eb": {
@@ -73,14 +73,12 @@
    "titan-5000-plus": {
     "price": 3699,
     "available": true,
-    "v": 55912999944265,
-    "later": true
+    "v": 55912999944265
    },
    "titan-5000-plus-10": {
     "price": 5799,
     "available": true,
-    "v": 55912999977033,
-    "later": true
+    "v": 55912999977033
    },
    "delta-pro-ultra": {
     "price": 4399,
@@ -196,7 +194,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-21T03:43:39.214Z",
+  "checkedAt": "2026-12-21T21:16:40.401Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -220,8 +218,9 @@
    },
    "explorer-5000-plus": {
     "price": 3499,
-    "available": false,
-    "v": 41336307482711
+    "available": true,
+    "v": 41336307482711,
+    "later": true
    },
    "explorer-5000-plus-10": {
     "price": 6199,
@@ -257,8 +256,9 @@
    },
    "homepower-2000-plus-v2": {
     "price": 1199,
-    "available": false,
-    "v": 43957143240791
+    "available": true,
+    "v": 43957143240791,
+    "later": true
    },
    "homepower-2000-plus-v2-4": {
     "price": 1889,
@@ -269,7 +269,8 @@
    "explorer-2000-v2": {
     "price": 999,
     "available": true,
-    "v": 41585656365143
+    "v": 41585656365143,
+    "later": true
    },
    "homepower-1000-plus-v2": {
     "price": 749,
@@ -289,7 +290,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-21T03:43:44.644Z",
+  "checkedAt": "2026-12-21T21:16:45.970Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -347,7 +348,7 @@
     "v": 50933675655387
    },
    "apex-200-b300k": {
-    "price": 2599,
+    "price": 2549,
     "available": true,
     "v": 50988785172699
    },
@@ -357,7 +358,7 @@
     "v": 50988790874331
    },
    "fridgepower": {
-    "price": 949,
+    "price": 999,
     "available": true,
     "v": 48862781210843
    },
@@ -377,7 +378,7 @@
     "v": 47701556625627
    },
    "energypro-6k-2": {
-    "price": 7099,
+    "price": 10990,
     "available": true,
     "v": 47701570781403
    },
@@ -407,14 +408,14 @@
     "v": 48309260058843
    },
    "elite-400": {
-    "price": 1499,
+    "price": 1599,
     "available": false,
     "v": 47915195498715
    }
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-21T03:43:50.079Z",
+  "checkedAt": "2026-12-21T21:16:51.511Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -454,7 +455,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-21T03:43:55.471Z",
+  "checkedAt": "2026-12-21T21:16:57.023Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -488,7 +489,7 @@
    },
    "lt-12-300": {
     "price": 599.99,
-    "available": false,
+    "available": true,
     "v": 43673520341212
    },
    "lt-12-320": {
@@ -529,7 +530,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-21T03:43:57.800Z",
+  "checkedAt": "2026-12-21T21:16:59.275Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
@@ -609,7 +610,7 @@
   }
  },
  "anker": {
-  "checkedAt": "2026-12-21T03:44:03.998Z",
+  "checkedAt": "2026-12-21T21:17:13.810Z",
   "items": {
    "bp2000-gen2": {
     "price": 899.99,
