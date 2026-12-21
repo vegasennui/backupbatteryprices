@@ -1,115 +1,119 @@
 {
  "/": {
-  "hash": "3c875e5ae8b05d11",
-  "date": "2026-12-20"
+  "hash": "1ddf5571eebf510f",
+  "date": "2026-12-21"
  },
  "/expansion-batteries/": {
-  "hash": "2eac6817f017254f",
-  "date": "2026-12-19"
+  "hash": "d1c62d931200b45a",
+  "date": "2026-12-21"
  },
  "/whole-home-battery-backup/": {
-  "hash": "f43e5782d503024f",
-  "date": "2026-12-20"
+  "hash": "deb4dee49ae77845",
+  "date": "2026-12-21"
  },
  "/in-stock/": {
-  "hash": "e1cc8e44f434996c",
-  "date": "2026-12-20"
+  "hash": "9af442ee9dd9f056",
+  "date": "2026-12-21"
  },
  "/battery-compatibility/": {
-  "hash": "2a338076d7f1d4d6",
-  "date": "2026-12-19"
+  "hash": "12c78501acf194e1",
+  "date": "2026-12-21"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "3bc2b47f18520e95",
-  "date": "2026-12-19"
+  "hash": "b2da4a836a97af9c",
+  "date": "2026-12-21"
  },
  "/jackery-battery-pack/": {
-  "hash": "dd7cf81cfaad2970",
-  "date": "2026-12-19"
+  "hash": "cc66077c5b8ed529",
+  "date": "2026-12-21"
  },
  "/bluetti-expansion-battery/": {
-  "hash": "3c1e7a3fccfc589c",
-  "date": "2026-12-19"
+  "hash": "0d7500772ec62341",
+  "date": "2026-12-21"
  },
  "/goal-zero-tank-battery/": {
-  "hash": "5c58f3c7ff251251",
-  "date": "2026-12-19"
+  "hash": "0bffc1d66e85d205",
+  "date": "2026-12-21"
+ },
+ "/anker-solix-expansion-battery/": {
+  "hash": "7e5375bb530e3410",
+  "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-delta-pro-ultra-x/": {
-  "hash": "80971e45f747c2df",
-  "date": "2026-12-19"
+  "hash": "dc1807e7ddb2d1a4",
+  "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-jackery-5000-plus/": {
-  "hash": "3fcddb44820ddfc1",
-  "date": "2026-12-19"
+  "hash": "28b108e5e627fa88",
+  "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-delta-pro-ultra/": {
-  "hash": "2fd39c44ef1c30e5",
-  "date": "2026-12-19"
+  "hash": "a3d0307b9064937a",
+  "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-plus-vs-classic/": {
-  "hash": "3b1fcb305b9b508c",
-  "date": "2026-12-19"
+  "hash": "106e00b0b617da94",
+  "date": "2026-12-21"
  },
  "/compare/apex-300-vs-delta-pro-3/": {
-  "hash": "b58762b9b3ecc83e",
-  "date": "2026-12-19"
+  "hash": "2239eb3111bf7fd5",
+  "date": "2026-12-21"
  },
  "/compare/b300k-vs-b500k/": {
-  "hash": "ce9b8bf3b8a3b174",
-  "date": "2026-12-19"
+  "hash": "35a3d8a102d23e25",
+  "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "b52989de1aa6713c",
-  "date": "2026-12-20"
+  "hash": "752008f21ecc0709",
+  "date": "2026-12-21"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "79ed9bce1ad14266",
-  "date": "2026-12-20"
+  "hash": "deba941498c8b75a",
+  "date": "2026-12-21"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "a0b40e6d085f134b",
-  "date": "2026-12-20"
+  "hash": "7db296b1d9e6e1be",
+  "date": "2026-12-21"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
-  "hash": "c43fb8bc1cdff597",
-  "date": "2026-12-20"
+  "hash": "d58089e7ec1bdd65",
+  "date": "2026-12-21"
  },
  "/lifepo4-batteries/": {
-  "hash": "62b4374c7529f5ca",
-  "date": "2026-12-19"
+  "hash": "3d9323e367658bb3",
+  "date": "2026-12-21"
  },
  "/lifepo4-batteries/12v-100ah/": {
-  "hash": "3c6c44dfbf89195a",
-  "date": "2026-12-19"
+  "hash": "f0ef92661882abcb",
+  "date": "2026-12-21"
  },
  "/lifepo4-batteries/12v-200ah/": {
-  "hash": "7655dbbee0f53e74",
-  "date": "2026-12-19"
+  "hash": "9d14be41c2f0eae7",
+  "date": "2026-12-21"
  },
  "/lifepo4-batteries/24v/": {
-  "hash": "cad980c182880e6d",
-  "date": "2026-12-19"
+  "hash": "ab5da44a3409db8f",
+  "date": "2026-12-21"
  },
  "/lifepo4-batteries/48v-100ah/": {
-  "hash": "1fe8648e71bc70b1",
-  "date": "2026-12-19"
+  "hash": "d905c9919cc3d174",
+  "date": "2026-12-21"
  },
  "/how-we-compare/": {
-  "hash": "610d60303f6391a5",
-  "date": "2026-12-19"
+  "hash": "180b2fa52a419e86",
+  "date": "2026-12-21"
  },
  "/about/": {
   "hash": "8018158a0356d7a5",
   "date": "2026-12-19"
  },
  "/disclosure/": {
-  "hash": "863097d4a8aaef44",
-  "date": "2026-12-19"
+  "hash": "efe6fa07e70ae729",
+  "date": "2026-12-21"
  },
  "/privacy/": {
   "hash": "250b06e1c324ad5e",
