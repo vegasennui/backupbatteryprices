@@ -1,6 +1,6 @@
 // Guides and calculators.
 import { SOURCES, TESTED, USABLE, INSTALLED } from './catalog.js';
-import { rank, orderable, cheapest } from './data.js';
+import { rank, orderable, cheapest, cheapestListed, canOrder } from './data.js';
 import { INSTALLED_AVG } from './pages.js';
 import { page, esc, usd, round, num, size, kwh, full, offerTable, bars, simpleTable, faq, cards, ext, checked, live, STOCK } from './html.js';
 
@@ -91,7 +91,7 @@ ${bars('Share of rated storage delivered', rows.map((r) => ({ label: r.n, sub: `
 
 export function bundlePage(d) {
   const path = '/guides/bundle-or-add-later/';
-  const items = d.bundles, top = items[0], open = items.filter((b) => b.kit.stock !== 'out');
+  const items = d.bundles, top = items[0], open = items.filter((b) => canOrder(b.kit));
   const losing = items.filter((b) => b.saves < 1);
   const body = `<div class="wrap">
 <h1>Buy the bundle, or add a battery later?</h1>
@@ -110,7 +110,7 @@ ${items.map((b) => `<tr data-checked="${b.kit.checkedAt}"><th scope="row">${out(
 <h2>The risk of waiting</h2>
 <ul>
 <li><b>Batteries get discontinued.</b> Add-ons fit one family of units. When the maker moves on, the matching battery can disappear while your power station still has years left.</li>
-<li><b>They sell out first.</b> ${d.addons.filter((x) => x.stock === 'out').length} of the ${d.addons.length} add-on batteries we track are sold out today, and ${open.length} of these ${items.length} kits can be ordered.</li>
+<li><b>They sell out first.</b> ${d.addons.filter((x) => x.stock === 'out').length} of the ${d.addons.length} add-on batteries we track are sold out today, and ${open.length} of these ${items.length} kits show as available to order.</li>
 </ul>
 </div>`;
   return [path, page({
@@ -123,14 +123,14 @@ ${items.map((b) => `<tr data-checked="${b.kit.checkedAt}"><th scope="row">${out(
 export function secondUnitPage(d) {
   const path = '/guides/extra-battery-or-second-power-station/';
   const stations = rank(d.stations), st = cheapest(d.stations), add = cheapest(d.addons);
-  const brands = ['EcoFlow', 'Jackery', 'Bluetti', 'Goal Zero'].map((b) => [b, cheapest(d.addons.filter((x) => x.brand === b)), cheapest(d.stations.filter((x) => x.brand === b))]);
+  const brands = ['EcoFlow', 'Jackery', 'Bluetti', 'Goal Zero', 'Anker SOLIX'].map((b) => [b, cheapestListed(d.addons.filter((x) => x.brand === b)), cheapestListed(d.stations.filter((x) => x.brand === b))]);
   const gap = st && add ? Math.round((st.perKwh / add.perKwh - 1) * 100) : null;
   const body = `<div class="wrap">
 <h1>Extra battery, or a second power station?</h1>
-${live([st], st && add ? `<p class="lede">The cheapest add-on battery you can order today costs ${round(add.perKwh)} per kWh. The cheapest complete power station, the ${size(st)} ${esc(full(st))}, costs ${round(st.perKwh)}, ${gap <= 0 ? 'which is no more' : `only ${gap}% more`}, and it comes with its own inverter and outlets.</p>` : '')}
+${live([st], st && add ? `<p class="lede">The cheapest add-on battery you can order today costs ${round(add.perKwh)} per kWh. The cheapest complete power station you can order, the ${size(st)} ${esc(full(st))}, costs ${round(st.perKwh)}, ${gap <= 0 ? 'which is no more' : `only ${gap}% more`}, and it comes with its own inverter and outlets.</p>` : '')}
 <p>You'd expect the battery to be much cheaper, since it has no electronics to run appliances. Often the gap is small, so price both before you buy.</p>
-${live(d.addons, simpleTable(['Brand', 'Cheapest add-on battery', 'Cheapest power station'], brands.map(([b, a, s]) => [b, a ? `${round(a.perKwh)} per kWh<span class="sub">${out(a, a.name)}, ${usd(a.price)}</span>` : 'Sold out', s ? `${round(s.perKwh)} per kWh<span class="sub">${out(s, s.name)}, ${usd(s.price)}</span>` : 'Sold out'])))}
-<p class="hint">Only items you can order today.</p>
+${live(d.addons, simpleTable(['Brand', 'Cheapest add-on battery', 'Cheapest power station'], brands.map(([b, a, s]) => [b, a ? `${round(a.perKwh)} per kWh<span class="sub">${out(a, a.name)}, ${usd(a.price)}${a.stock === 'ask' ? ', check stock' : ''}</span>` : 'Sold out', s ? `${round(s.perKwh)} per kWh<span class="sub">${out(s, s.name)}, ${usd(s.price)}${s.stock === 'ask' ? ', check stock' : ''}</span>` : 'Sold out'])))}
+<p class="hint">Sold-out items are left out. “Check stock” means the maker shares its prices with us but not its stock.</p>
 <h2>Which suits you</h2>
 <div class="either"><div><h3>Get the extra battery if</h3><ul><li>One big load has to run longer, such as a furnace, a pump or a circuit panel.</li><li>You want to recharge everything from one plug or one set of solar panels.</li><li>You need 240V. Two small 120V units can't add up to it unless the maker sells a kit for that.</li></ul></div>
 <div><h3>Get a second unit if</h3><ul><li>You want power in two rooms, or one to take camping.</li><li>You'd like a spare. If one inverter fails during an outage, you still have the other.</li><li>Your power station can't expand, or its battery is sold out.</li></ul></div></div>
@@ -154,7 +154,7 @@ export function installedPage(d) {
   rows.sort((a, b) => b.value - a.value);
   const body = `<div class="wrap narrow">
 <h1>Plug-in backup or an installed home battery?</h1>
-<p class="lede">An installed home battery averaged ${round(INSTALLED_AVG)} per kWh in the first half of 2026.${v ? ` <span data-checked="${v.checkedAt}">The cheapest 240V kit with 10 kWh or more costs ${round(v.perKwh)} per kWh today, before any electrician.</span>` : ''}</p>
+<p class="lede">An installed home battery averaged ${round(INSTALLED_AVG)} per kWh in the first half of 2026.${v ? ` <span data-checked="${v.checkedAt}">The cheapest 240V kit you can order with 10 kWh or more costs ${round(v.perKwh)} per kWh today, before any electrician.</span>` : ''}</p>
 <p>The installed figures come from ${ext(SOURCES.installed, 'EnergySage')}, where installers send quotes to homeowners. Its typical battery cost $15,647 for 13.5 kWh, before incentives. Prices vary a lot by brand: the least expensive ones cost no more than a plug-in kit.</p>
 ${live(d.systems, bars('Price per kWh of storage', rows, 'Gray bars are average installed prices by brand from EnergySage, first half of 2026. Blue bars are today\'s store prices for equipment alone.'))}
 <h2>What you give up, and what you gain</h2>

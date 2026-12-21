@@ -80,6 +80,7 @@ li { margin-bottom: 6px; }
 .stock { display: inline-block; font-size: 0.84rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; white-space: nowrap; }
 .stock-now { background: var(--good-soft); color: var(--good); }
 .stock-later { background: var(--later-soft); color: var(--later); }
+.stock-ask { background: var(--card); color: var(--ink-2); box-shadow: inset 0 0 0 1px #b9c3d6; }
 .stock-out { background: var(--out-soft); color: var(--out); }
 
 /* Price tables */

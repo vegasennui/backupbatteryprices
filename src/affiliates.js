@@ -5,6 +5,7 @@
 // Example, once Bluetti approves:
 //   Bluetti: 'https://www.awin1.com/cread.php?awinmid=59271&awinaffid=3192389&ued={url}',
 export const AFFILIATE_LINKS = {
+  'Anker SOLIX': 'https://click.linksynergy.com/deeplink?id=dxqeJkx6vPY&mid=53552&murl={url}', // Rakuten, approved Dec 20, 2026
 };
 
 export function storeLink(store, url) {

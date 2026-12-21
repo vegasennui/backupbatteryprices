@@ -11,20 +11,21 @@ const mail = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 const article = (path, crumb, title, description, html) => [path, page({ path, title, description, crumbs: [[crumb, path]], body: `<div class="wrap narrow">${html}</div>` })];
 
 export function infoPages(d) {
-  const names = Object.values(STORES).map((s) => s.name);
+  const names = Object.values(STORES).filter((s) => !s.rakuten).map((s) => s.name), partners = Object.values(STORES).filter((s) => s.rakuten).map((s) => s.name);
   const paying = Object.keys(AFFILIATE_LINKS);
   return Object.fromEntries([
     article('/how-we-compare/', 'How we compare', 'How We Compare Backup Battery Prices', 'Where our battery prices come from, how we work out price per kWh, and what we leave out.', `
 <h1>How we compare</h1>
 <ol>
-<li><b>We read prices from the makers' own stores.</b> Once a day, software reads the public product lists of ${list(names)}.</li>
+<li><b>We get prices from the makers.</b> Once a day, software reads the public product lists of ${list(names)}. ${list(partners)} shares its prices through its affiliate program instead, so those come from its product list at Rakuten Advertising, sale prices included.</li>
 <li><b>We divide the price by the rated storage.</b> A ${usd(1999)} battery rated at 5,120 Wh costs ${round(1999 / 5.12)} per kWh. Where a maker only publishes a round number, such as “5 kWh” for EcoFlow's TITAN, we use that.</li>
-<li><b>We sort by price per kWh,</b> with items you can order ahead of items that are sold out. Commission never changes the order.</li>
+<li><b>We sort by price per kWh,</b> with sold-out items last. Commission never changes the order.</li>
 </ol>
 <h2>What the stock labels mean</h2>
 <ul>
 <li><b>Can order:</b> the store accepts orders, and its listing doesn't mention a later ship date.</li>
 <li><b>Ships later:</b> the store accepts orders, but the listing mentions a pre-order or ship date. Check it before you pay.</li>
+<li><b>Check stock:</b> the maker shares its prices with us but not its stock. We never call these items the cheapest “you can order”, because we can't tell.</li>
 <li><b>Sold out:</b> the store isn't taking orders. We show its last listed price so you know what to expect.</li>
 </ul>
 <h2>What we leave out</h2>
@@ -32,7 +33,7 @@ export function infoPages(d) {
 <li>Prices we haven't confirmed in the last ${MAX_AGE_HOURS} hours.</li>
 <li>Member-only prices, coupons, app-only deals, and used or refurbished units.</li>
 <li>Amazon, Best Buy, Costco and other resellers. They sometimes beat the maker's price, so it's worth a quick look before you buy.</li>
-<li>Brands whose stores don't let software read their prices. Some good batteries are missing for that reason, including Anker SOLIX for now.</li>
+<li>Brands whose stores don't let software read their prices. Some good batteries are missing for that reason.</li>
 <li>Lead-acid batteries, because their rated storage isn't comparable with lithium.</li>
 </ul>
 <h2>Limits</h2>

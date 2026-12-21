@@ -1,5 +1,6 @@
 // Page layout and the pieces every page shares.
 import { SITE } from './site.js';
+import { canOrder } from './data.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const usd = (n) => `$${Number(n).toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {})}`;
@@ -11,7 +12,7 @@ export const full = (x) => `${x.brand} ${x.name}`;
 export const list = (a, and = 'and') => (a.length < 3 ? a.join(` ${and} `) : `${a.slice(0, -1).join(', ')}, ${and} ${a.at(-1)}`);
 export const month = (d = new Date()) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'America/Los_Angeles' });
 
-export const STOCK = { now: 'Can order', later: 'Ships later', out: 'Sold out' };
+export const STOCK = { now: 'Can order', later: 'Ships later', ask: 'Check stock', out: 'Sold out' };
 
 const NAV = [
   ['/expansion-batteries/', 'Add-on batteries'],
@@ -26,7 +27,7 @@ const FOOTER = [
   ['Compare prices', [
     ['/expansion-batteries/', 'Add-on batteries'], ['/whole-home-battery-backup/', 'Whole-home kits'], ['/in-stock/', 'In stock today'],
     ['/ecoflow-extra-battery/', 'EcoFlow extra batteries'], ['/jackery-battery-pack/', 'Jackery battery packs'],
-    ['/bluetti-expansion-battery/', 'Bluetti expansion batteries'], ['/goal-zero-tank-battery/', 'Goal Zero Tank batteries'],
+    ['/bluetti-expansion-battery/', 'Bluetti expansion batteries'], ['/goal-zero-tank-battery/', 'Goal Zero Tank batteries'], ['/anker-solix-expansion-battery/', 'Anker SOLIX expansion batteries'],
   ]],
   ['Side by side', [
     ['/compare/delta-pro-ultra-vs-delta-pro-ultra-x/', 'DELTA Pro Ultra vs Ultra X'], ['/compare/delta-pro-ultra-vs-jackery-5000-plus/', 'DELTA Pro Ultra vs Jackery 5000 Plus'],
@@ -134,7 +135,7 @@ export function timeAgo(iso) {
   return `<time datetime="${iso}" data-ago>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })}</time>`;
 }
 export const newest = (items) => items.map((x) => x.checkedAt).filter(Boolean).sort().at(-1);
-export const checked = (items) => (newest(items) ? `<p class="checked">Prices checked ${timeAgo(newest(items))} on each maker's own store.</p>` : '');
+export const checked = (items) => (newest(items) ? `<p class="checked">Prices checked ${timeAgo(newest(items))} with each maker.</p>` : '');
 
 // Text, charts and tables with prices in them. The browser removes them if they get too old.
 export const live = (items, html) => { const t = newest(items.filter(Boolean)); return t ? `<div data-checked="${t}">${html}</div>` : ''; };
@@ -155,8 +156,8 @@ const under = {
 // items must already be ranked. tabs: [[filter, label]] where filter is a tag on the row.
 export function offerTable(items, { caption, detail = 'fits', tabs = null, badge = true } = {}) {
   if (!items.length) return '<p class="empty">We have no current prices here. They come back as soon as we can read the stores again.</p>';
-  const best = badge ? items.find((x) => x.stock !== 'out') : null;
-  const tags = (x) => [x.stock !== 'out' && 'order', x.stock === 'now' && 'now', slug(x.brand), x.v240 && '240', x.panel && 'panel', x.wh >= 9950 && 'big', x.kind].filter(Boolean).join(' ');
+  const best = badge ? items.find(canOrder) : null;
+  const tags = (x) => [canOrder(x) && 'order', x.stock === 'now' && 'now', slug(x.brand), x.v240 && '240', x.panel && 'panel', x.wh >= 9950 && 'big', x.kind].filter(Boolean).join(' ');
   return `${tabs ? `<div class="tabs" role="group" aria-label="Filter prices">${tabs.map(([f, label], i) => `<button type="button" data-filter="${f}" aria-pressed="${!i}">${label} <span data-count></span></button>`).join('')}</div>` : ''}
 <div class="table-wrap"><table class="offers">
 ${caption ? `<caption>${caption}</caption>` : ''}

@@ -1,5 +1,6 @@
 // Reads each store's public product list (robots.txt allows it; about ten requests a day in
-// all) and saves the prices of the items in src/catalog.js to data/prices.json.
+// all), or its product list at Rakuten Advertising if it shares prices there. Saves the
+// prices of the items in src/catalog.js to data/prices.json.
 //
 //   node src/collect.js            all stores
 //   node src/collect.js jackery    one store
@@ -10,6 +11,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { ALL, STORES } from './catalog.js';
 import { record } from './history.js';
+import { readProducts } from './rakuten.js';
 
 const UA = 'BackupBatteryPrices/1.0 (price comparison; +https://backupbatteryprices.com/how-we-compare/)';
 export const PRICE_FILE = 'data/prices.json';
@@ -47,6 +49,17 @@ export function pickPrices(products, items) {
   return out;
 }
 
+// The same, from a partner list. It has sale prices but no stock, so `available` is left out.
+export function pickPartnerPrices(products, items) {
+  const out = {};
+  for (const m of items) {
+    const p = products.find((x) => x.sku === m.sku && x.handle === m.handle && x.currency === 'USD');
+    const perKwh = p?.price / (m.wh / 1000);
+    if (perKwh >= 60 && perKwh <= 3000) out[m.id] = { price: p.price, v: p.variant };
+  }
+  return out;
+}
+
 async function readStore({ host, pages }) {
   const products = [];
   for (let page = 1; page <= pages; page++) {
@@ -72,7 +85,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     if (only && only !== key) continue;
     const items = ALL.filter((m) => m.store === key);
     try {
-      const items_ = pickPrices(await readStore(store), items);
+      const items_ = store.rakuten ? pickPartnerPrices(await readProducts(store.rakuten), items) : pickPrices(await readStore(store), items);
       const missing = items.filter((m) => !items_[m.id]).map((m) => m.id);
       // Most items missing means the list changed or we were turned away.
       if (missing.length > items.length / 2) throw new Error(`only ${items.length - missing.length} of ${items.length} items found`);

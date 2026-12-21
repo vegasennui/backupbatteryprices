@@ -18,7 +18,7 @@ export function loadItems({ prices = read(PRICE_FILE), history = read(HISTORY_FI
     return {
       ...m, brand: store.name, url: storeLink(store.name, page),
       price: p?.price ?? null,
-      stock: !p ? null : !p.available ? 'out' : p.later ? 'later' : 'now',
+      stock: !p ? null : p.available === undefined ? 'ask' : !p.available ? 'out' : p.later ? 'later' : 'now',
       perKwh: p && m.wh ? p.price / (m.wh / 1000) : null,
       checkedAt: p ? saved.checkedAt : null,
       seen: p ? verdict(history[m.id], p.price, new Date(now).toISOString().slice(0, 10)) : null,
@@ -30,11 +30,14 @@ export function loadItems({ prices = read(PRICE_FILE), history = read(HISTORY_FI
   return { ...groups, all, get: (id) => byId.get(id), bundles: bundles(byId) };
 }
 
-// What can be ordered comes first, then price per kWh. Items with no current price are dropped.
-const ORDER = { now: 0, later: 0, out: 1 };
+// Sold-out items go last; the rest are in order of price per kWh. Items with no current price
+// are dropped. 'ask' means the store shares prices but not stock, so we never say you can order it.
+const ORDER = { now: 0, later: 0, ask: 0, out: 1 };
+export const canOrder = (x) => x.stock === 'now' || x.stock === 'later';
 export const rank = (items) => items.filter((x) => x.perKwh && !x.leadAcid).sort((a, b) => ORDER[a.stock] - ORDER[b.stock] || a.perKwh - b.perKwh);
-export const orderable = (items) => rank(items).filter((x) => x.stock !== 'out');
+export const orderable = (items) => rank(items).filter(canOrder);
 export const cheapest = (items) => orderable(items)[0] ?? null;
+export const cheapestListed = (items) => cheapest(items) ?? rank(items).find((x) => x.stock === 'ask') ?? null;
 
 // Kits against the same parts bought one at a time.
 export function bundles(byId) {

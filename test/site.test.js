@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ALL, ADDONS, BUNDLES, STORES, SYSTEMS } from '../src/catalog.js';
-import { pickPrices } from '../src/collect.js';
+import { pickPrices, pickPartnerPrices } from '../src/collect.js';
 import { record, verdict } from '../src/history.js';
 import { loadItems, rank, orderable, cheapest } from '../src/data.js';
 import { storeLink } from '../src/affiliates.js';
@@ -15,7 +15,7 @@ import { infoPages, dataFiles } from '../src/info.js';
 const NOW = Date.parse('2026-12-20T12:00:00Z');
 // Made-up prices: $400 per kWh each, every third item sold out, every fifth shipping later.
 const fake = (checkedAt = '2026-12-20T11:00:00Z') => Object.fromEntries(Object.keys(STORES).map((s) => [s, {
-  checkedAt, items: Object.fromEntries(ALL.filter((m) => m.store === s).map((m, i) => [m.id, { price: Math.round((m.wh ?? 3072) * 0.4) + i, available: i % 3 !== 0, v: 1000 + i, ...(i % 5 === 1 ? { later: true } : {}) }])),
+  checkedAt, items: Object.fromEntries(ALL.filter((m) => m.store === s).map((m, i) => [m.id, { price: Math.round((m.wh ?? 3072) * 0.4) + i, v: 1000 + i, ...(STORES[s].rakuten ? {} : { available: i % 3 !== 0, ...(i % 5 === 1 ? { later: true } : {}) }) }])),
 }]));
 const load = (prices = fake()) => loadItems({ prices, history: {}, now: NOW });
 const everyPage = (d) => ({ '/': homePage(d), '/expansion-batteries/': addonsPage(d), '/whole-home-battery-backup/': systemsPage(d), '/in-stock/': stockPage(d), '/battery-compatibility/': fitPage(d), ...brandPages(d), ...comparePages(d), ...guidePages(d), ...diyPages(d), ...infoPages(d) });
@@ -24,7 +24,7 @@ test('catalog ids are unique and bundles point at real items', () => {
   assert.equal(new Set(ALL.map((m) => m.id)).size, ALL.length);
   const ids = new Set(ALL.map((m) => m.id));
   for (const b of BUNDLES) for (const id of [b.kit, b.base, b.battery]) assert.ok(ids.has(id), id);
-  for (const m of ALL) { assert.ok(STORES[m.store], m.store); assert.ok(m.wh > 200 && m.wh < 30000, m.id); }
+  for (const m of ALL) { assert.ok(STORES[m.store], m.store); assert.ok(m.wh > 200 && m.wh < 31000, m.id); }
   for (const m of ADDONS) assert.ok(m.fits.length, m.id);
 });
 
@@ -40,6 +40,21 @@ test('prices are matched by SKU, and private or odd prices are skipped', () => {
   assert.deepEqual(pickPrices(product({ sku: 'S1', title: 'Members Only', price: '1999.00', available: true }), item), {});
   assert.deepEqual(pickPrices(product({ sku: 'S1', title: 'Deposit', price: '100.00', available: true }), item), {});
   assert.deepEqual(pickPrices([], item), {});
+});
+
+test('partner prices need the right SKU, page and currency, and carry no stock', () => {
+  const items = [{ id: 'a', handle: 'h', sku: 'S', wh: 5000 }], p = { sku: 'S', handle: 'h', currency: 'USD', price: 2799.99, variant: '7' };
+  assert.deepEqual(pickPartnerPrices([p], items), { a: { price: 2799.99, v: '7' } });
+  for (const bad of [{ sku: 'T' }, { handle: 'other' }, { currency: 'CAD' }, { price: null }, { price: 99 }]) assert.deepEqual(pickPartnerPrices([{ ...p, ...bad }], items), {}, JSON.stringify(bad));
+});
+
+test('a store that shares no stock is priced and ranked, but never called orderable', () => {
+  const d = load(), anker = d.addons.filter((x) => x.store === 'anker');
+  assert.ok(anker.length && anker.every((x) => x.stock === 'ask' && x.price));
+  assert.ok(rank(d.addons).some((x) => x.store === 'anker') && !orderable(d.all).some((x) => x.store === 'anker'));
+  assert.ok(!stockPage(d).includes('data-store="Anker SOLIX"'));
+  assert.ok(brandPages(d)['/anker-solix-expansion-battery/'].includes('Check that it\'s in stock'));
+  assert.ok(anker[0].url.startsWith('https://click.linksynergy.com/deeplink?id=') && anker[0].url.endsWith(encodeURIComponent('?variant=' + anker[0].url.split('variant%3D')[1])));
 });
 
 test('a listing that mentions a ship date is marked', () => {

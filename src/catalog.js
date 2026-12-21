@@ -1,6 +1,7 @@
 // What we track. Prices are never written here: src/collect.js reads them daily.
 //
-// Each item is found in its store's public product list by handle, then by SKU.
+// Each item is found in its store's public product list by handle, then by SKU. Stores with a
+// `rakuten` number share their prices through Rakuten Advertising instead (src/rakuten.js).
 //   wh       storage as the maker rates it, in watt-hours
 //   watts    continuous AC output; v240: one box puts out 120V and 240V
 //   fits     for add-on batteries: the power stations the maker says it works with
@@ -14,6 +15,7 @@ export const STORES = {
   goalzero: { name: 'Goal Zero', host: 'goalzero.com', pages: 2 },
   litime: { name: 'LiTime', host: 'www.litime.com', pages: 2 },
   redodo: { name: 'Redodo', host: 'www.redodopower.com', pages: 1 },
+  anker: { name: 'Anker SOLIX', host: 'www.ankersolix.com', rakuten: 53552 },
 };
 
 const add = (store, id, name, wh, handle, sku, fits, more = {}) => ({ kind: 'addon', store, id, name, wh, handle, sku, fits, ...more });
@@ -44,6 +46,10 @@ export const ADDONS = [
   add('bluetti', 'bc200', 'BC200 (BlueCell 200)', 2016, 'bluetti-bluecell-200-battery', 'BLC200-UA-GW-ID-SPFUS-00', ['FridgePower'], { max: 3 }),
   add('goalzero', 'tank-pro-4000', 'Tank PRO 4000', 3994, 'tank-pro-4000-lifepo4-battery', '23110', ['Yeti PRO 4000'], { max: 4 }),
   add('goalzero', 'yeti-tank-v3', 'Yeti Tank V3 (lead-acid)', 1200, 'yeti-tank-expansion-battery-v3', '23106', ['Yeti X series', 'Yeti Lithium'], { leadAcid: true, warn: 'Needs the Yeti Link module, sold separately. Does not fit the Yeti 1000X.' }),
+  add('anker', 'bp2000-gen2', 'BP2000 Expansion Battery (Gen 2)', 2048, 'c2000-gen2-expansion-battery', 'A17831A1-85', ['C2000 Gen 2'], { max: 1, warn: 'Does not fit the F2000.' }),
+  add('anker', 'bp3800', 'BP3800 Expansion Battery', 3840, 'bp3800-expansion-battery', 'A1790111-85', ['F3800', 'F3800 Plus'], { max: 6 }),
+  add('anker', 'bp5000', 'BP5000 Expansion Battery', 5024, 'expansion-battery-for-s5000', 'AS5101A1-85', ['S5000'], { max: 5 }),
+  add('anker', 'b6000', 'B6000 Battery Module', 6144, 'b6000-battery-module', 'A17E1141-85', ['E10'], { max: 5 }),
 ];
 
 // ---- Home backup systems: inverter plus battery, sold as one kit.
@@ -89,6 +95,20 @@ export const SYSTEMS = [
   sys('goalzero', 'yeti-pro-8000', 'Yeti PRO 4000 + 1 Tank PRO', 7988, 3600, false, 'yeti-pro-4000-tank-pro-4000-lifepo4-battery', '44571'),
   sys('goalzero', 'haven-8', 'Yeti PRO 4000 + 1 Tank PRO + Haven 10 switch', 7988, 3600, false, '8kwh-haven-home-battery-backup', null, { panel: true }),
   sys('goalzero', 'haven-20', 'Yeti PRO 4000 + 4 Tank PRO + Haven 10 switch', 19970, 3600, false, '20kwh-haven-home-battery-backup', null, { panel: true }),
+  sys('anker', 'e10', 'E10', 6144, 7600, true, 'e10', 'B17E1141'),
+  sys('anker', 'e10-12', 'E10 + 1 battery', 12288, 7600, true, 'e10-battery-2', 'B17E1144'),
+  sys('anker', 'e10-18', 'E10 + 2 batteries', 18432, 7600, true, 'e10-pack-3', 'B17E1146'),
+  sys('anker', 'e10-30', 'E10 + 4 batteries', 30720, 7600, true, 'e10-pack-5', 'B17E1148'),
+  sys('anker', 'e10-dock', 'E10 + Power Dock', 6144, 7600, true, 'e10-battery-1-power-dock', 'G17E1144', { panel: true, installer: true }),
+  sys('anker', 'e10-12-dock', 'E10 + 1 battery + Power Dock', 12288, 7600, true, 'e10-power-module-battery-2-power-dock', 'B17E114A', { panel: true, installer: true }),
+  sys('anker', 'e10-18-dock', 'E10 + 2 batteries + Power Dock', 18432, 7600, true, 'e10-power-module-3-battery-power-dock', 'B17E11411', { panel: true, installer: true }),
+  sys('anker', 'e10-2x-dock', '2 × E10 + 2 batteries + Power Dock', 24576, 15200, true, 'e10-2-battery-4-power-dock', 'B17E114D', { panel: true, installer: true }),
+  sys('anker', 's5000', 'S5000', 5024, 4500, true, 's5000-portable-power-station', 'AS5101A1'),
+  sys('anker', 's5000-10', 'S5000 + 1 battery', 10048, 4500, true, 's5000-expansion-battery', 'BS5101A2'),
+  sys('anker', 's5000-15', 'S5000 + 2 batteries', 15072, 4500, true, 's5000-expansion-battery-2', 'BS5101A4'),
+  sys('anker', 's5000-10-switch', 'S5000 + 1 battery + Transfer Switch', 10048, 4500, true, 's5000-expansion-battery-transfer-switch', 'BS5101A9', { panel: true }),
+  sys('anker', 'f3800-plus', 'F3800 Plus', 3840, 6000, true, 'f3800-plus', 'A1790112'),
+  sys('anker', 'f3800-plus-panel', 'F3800 Plus + Smart Home Power Kit', 3840, 6000, true, 'f3800-plus-smart-home-power-kit', 'B1790112P', { panel: true }),
 ];
 
 // ---- Single power stations, for "add a battery or buy a second unit?"
@@ -109,6 +129,10 @@ export const STATIONS = [
   one('bluetti', 'elite-300', 'Elite 300', 3014, 2400, 'elite-300-portable-power-station', 'EL300-US-GY-ID-SPFUS-00'),
   one('bluetti', 'elite-400', 'Elite 400', 3840, 2600, 'elite-400-portable-power-station', 'EL400-US-GY-SPFUS-00'),
   one('goalzero', 'yeti-1500', 'Yeti 1500', 1505, 2000, 'yeti-1500-portable-power-station-lifepo4-battery', null),
+  one('anker', 'c1000-gen2', 'C1000 Gen 2', 1024, 2000, 'c1000-gen2', 'A17631A1'),
+  one('anker', 's2000', 'S2000', 2010, 1500, 's2000-portable-power-station', 'AS220111'),
+  one('anker', 'c2000-gen2', 'C2000 Gen 2', 2048, 2400, 'c2000-gen2', 'A17831A1', { expandable: true }),
+  one('anker', 'f3000', 'F3000', 3072, 3600, 'f3000', 'A1782112', { expandable: true }),
 ];
 
 // ---- Bare LiFePO4 batteries for people building their own system.
@@ -168,6 +192,12 @@ export const BUNDLES = [
   { kit: 'fridgepower-bc200', base: 'fridgepower', battery: 'bc200', count: 1 },
   { kit: 'fridgepower-3bc200', base: 'fridgepower', battery: 'bc200', count: 3 },
   { kit: 'yeti-pro-8000', base: 'yeti-pro-4000', battery: 'tank-pro-4000', count: 1 },
+  { kit: 'e10-12', base: 'e10', battery: 'b6000', count: 1 },
+  { kit: 'e10-18', base: 'e10', battery: 'b6000', count: 2 },
+  { kit: 'e10-30', base: 'e10', battery: 'b6000', count: 4 },
+  { kit: 's5000-10', base: 's5000', battery: 'bp5000', count: 1 },
+  { kit: 's5000-15', base: 's5000', battery: 'bp5000', count: 2 },
+  { kit: 'kit-c2000-gen2', base: 'c2000-gen2', battery: 'bp2000-gen2', count: 1 },
 ];
 
 // Kits that only appear in the bundle comparison.
@@ -179,6 +209,7 @@ export const KITS = [
   kit('ecoflow', 'kit-delta-3-plus', 'DELTA 3 Plus + 1 battery', 2048, 'delta-3-plus-portable-power-station', 'D3P-EB'),
   kit('ecoflow', 'kit-delta-3', 'DELTA 3 + 1 battery', 2048, 'delta-3-series-smart-extra-battery', 'D3-EB'),
   kit('jackery', 'kit-homepower-1000-plus-v2', 'HomePower 1000 Plus v2 + Battery Pack 2000 Plus v2', 3072, 'jackery-homepower-1000-plus-v2', '60-102000-US00656'),
+  kit('anker', 'kit-c2000-gen2', 'C2000 Gen 2 + 1 battery', 4096, 'c2000-gen2-with-expansion-battery', 'B17831A1'),
 ];
 
 export const ALL = [...ADDONS, ...SYSTEMS, ...STATIONS, ...DIY, ...KITS];

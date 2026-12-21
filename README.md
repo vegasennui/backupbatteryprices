@@ -23,3 +23,5 @@ Rules the code keeps:
 - Prices older than 72 hours are hidden, by the build and again in the browser.
 - The order is stock first, then price per kWh. Commission plays no part.
 - Only stores whose robots.txt allows it are read. If a store refuses us, we stop reading it.
+- Anker SOLIX prices come from Rakuten's Product Search API (`src/rakuten.js`), never from its
+  store. It has no stock data, so those items say "Check stock" and are never called orderable.

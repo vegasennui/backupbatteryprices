@@ -2,7 +2,7 @@ const MAX_AGE = 72 * 36e5;
 const isStale = (iso) => Date.now() - Date.parse(iso) > MAX_AGE;
 const usd = (n) => `$${n.toLocaleString('en-US', n % 1 ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : {})}`;
 const el = (tag, text = '', props = {}) => Object.assign(document.createElement(tag), { textContent: text }, props);
-const STOCK = { now: 'Can order', later: 'Ships later', out: 'Sold out' };
+const STOCK = { now: 'Can order', later: 'Ships later', ask: 'Check stock', out: 'Sold out' };
 const stockChip = (key) => el('span', STOCK[key], { className: `stock stock-${key}` });
 const storeLink = (text, { url, store, id }) => {
   const a = el('a', text, { href: url, target: '_blank', rel: 'sponsored nofollow noopener' });
@@ -86,16 +86,16 @@ document.querySelectorAll('[data-sizer]').forEach((form) => {
     ];
     const fits = pool.filter((x) => x.wh >= need * 0.98 && x.w >= watts && (!v240 || x.v) && x.s !== 'out').sort((a, b) => a.p - b.p);
     if (!fresh) parts.push(el('p', 'Prices are being refreshed, so we can\'t suggest units right now.'));
-    else if (!fits.length) parts.push(el('p', 'No single kit we track covers that and can be ordered today. Try fewer hours, leave out the biggest item, or add a generator to recharge.'));
+    else if (!fits.length) parts.push(el('p', 'No single kit we track covers that without being sold out. Try fewer hours, leave out the biggest item, or add a generator to recharge.'));
     else {
       const list = el('ol');
       for (const x of fits.slice(0, 3)) {
         const li = el('li');
         li.append(el('b', x.n), el('span', `: ${usd(x.p)}, ${(Math.round(x.wh / 10) / 100).toLocaleString('en-US')} kWh, ${x.w.toLocaleString('en-US')} W. `), storeLink(`See at ${x.b}`, { url: x.u, store: x.b, id: x.id }), ' ');
-        if (x.s === 'later') li.append(stockChip('later'));
+        if (x.s !== 'now') li.append(stockChip(x.s));
         list.append(li);
       }
-      parts.push(el('p', fits.length === 1 ? 'One unit you can order covers it:' : 'Cheapest you can order that covers it:', { className: 'sub-head' }), list);
+      parts.push(el('p', fits.length === 1 ? 'One unit covers it:' : 'Cheapest units that cover it:', { className: 'sub-head' }), list);
     }
     out.replaceChildren(...parts);
   };

@@ -1,7 +1,7 @@
 // Home page, price lists, brand pages, the compatibility chart and the LiFePO4 pages.
 import { SITE } from './site.js';
 import { SOURCES } from './catalog.js';
-import { rank, orderable, cheapest } from './data.js';
+import { rank, orderable, cheapest, cheapestListed } from './data.js';
 import { page, esc, usd, round, size, full, list, month, offerTable, bestCard, bars, simpleTable, faq, cards, ext, checked, live, STOCK, num } from './html.js';
 
 const at = (x) => `${round(x.perKwh)} per kWh`;
@@ -14,7 +14,7 @@ export function homePage(d) {
   const addons = rank(d.addons), systems = rank(d.systems);
   const bigV240 = cheapest(d.systems.filter((x) => x.v240 && x.wh >= 9950));
   const add = cheapest(d.addons), sys = cheapest(d.systems.filter((x) => x.wh >= 4000)), station = cheapest(d.stations), diy = cheapest(d.diy.filter((x) => x.volts > 50));
-  const out = d.addons.filter((x) => x.stock === 'out').length;
+  const out = addons.filter((x) => x.stock === 'out').length;
   const ladder = [
     diy && { label: 'Bare 48V battery', sub: 'You add the inverter and wiring', value: diy.perKwh, text: round(diy.perKwh) },
     add && { label: 'Add-on battery', sub: 'You need a matching power station', value: add.perKwh, text: round(add.perKwh) },
@@ -25,17 +25,17 @@ export function homePage(d) {
   const body = `
 <section class="hero"><div class="wrap">
   <h1>What backup batteries cost per kWh</h1>
-  <p class="lede">Add-on batteries and home backup kits from EcoFlow, Jackery, Bluetti and Goal Zero, priced by what matters in an outage: how much power they store. Checked every day.</p>
+  <p class="lede">Add-on batteries and home backup kits from EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX, priced by what matters in an outage: how much power they store. Checked every day.</p>
   <div class="picks">
-    ${bestCard('Lowest add-on battery', add, `Fits ${list(add?.fits ?? [])}`)}
-    ${bestCard('Lowest home backup kit, 4 kWh and up', sys, sys?.v240 ? '120V and 240V' : '120V only')}
-    ${bestCard('Lowest 240V kit, 10 kWh and up', bigV240, bigV240?.stock === 'later' ? 'Ships later' : '')}
+    ${bestCard('Lowest add-on battery you can order', add, `Fits ${list(add?.fits ?? [])}`)}
+    ${bestCard('Lowest kit you can order, 4 kWh and up', sys, sys?.v240 ? '120V and 240V' : '120V only')}
+    ${bestCard('Lowest 240V kit you can order, 10 kWh and up', bigV240, bigV240?.stock === 'later' ? 'Ships later' : '')}
   </div>
 </div></section>
 <div class="wrap">
 ${checked(d.all)}
 <h2>Add-on batteries, cheapest storage first</h2>
-<p class="intro">These plug into a power station you already own. ${out ? `${out} of the ${d.addons.length} we track are sold out today, so the ones you can order come first.` : ''}</p>
+<p class="intro">These plug into a power station you already own. ${out ? `${out} of the ${addons.length} we rank are sold out today, so those come last.` : ''}</p>
 ${offerTable(addons.slice(0, 8))}
 <p class="more"><a href="/expansion-batteries/">See all ${addons.length} add-on batteries</a></p>
 <h2>Home backup kits</h2>
@@ -56,13 +56,13 @@ ${cards([
   return page({
     path: '/', body,
     title: 'Backup Battery Prices: Cost per kWh Compared Daily',
-    description: `Compare EcoFlow, Jackery, Bluetti and Goal Zero expansion batteries and whole-home backup kits by price per kWh.${add ? ` Add-on storage starts at ${at(add)} today.` : ''}`,
+    description: `Compare EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX expansion batteries and home backup kits by price per kWh.${add ? ` Add-on storage you can order starts at ${at(add)}.` : ''}`,
   });
 }
 
 const TABS = {
-  addons: [['all', 'All'], ['order', 'Can order'], ['ecoflow', 'EcoFlow'], ['jackery', 'Jackery'], ['bluetti', 'Bluetti'], ['goal-zero', 'Goal Zero']],
-  systems: [['all', 'All'], ['order', 'Can order'], ['240', '240V'], ['big', '10 kWh and up'], ['panel', 'Panel or switch included'], ['ecoflow', 'EcoFlow'], ['jackery', 'Jackery'], ['bluetti', 'Bluetti'], ['goal-zero', 'Goal Zero']],
+  addons: [['all', 'All'], ['order', 'Can order'], ['ecoflow', 'EcoFlow'], ['jackery', 'Jackery'], ['bluetti', 'Bluetti'], ['goal-zero', 'Goal Zero'], ['anker-solix', 'Anker SOLIX']],
+  systems: [['all', 'All'], ['order', 'Can order'], ['240', '240V'], ['big', '10 kWh and up'], ['panel', 'Panel or switch included'], ['ecoflow', 'EcoFlow'], ['jackery', 'Jackery'], ['bluetti', 'Bluetti'], ['goal-zero', 'Goal Zero'], ['anker-solix', 'Anker SOLIX']],
   stock: [['all', 'All'], ['addon', 'Add-on batteries'], ['system', 'Backup kits'], ['station', 'Power stations'], ['now', 'Ready now']],
   diy: [['all', 'All'], ['order', 'Can order'], ['litime', 'LiTime'], ['redodo', 'Redodo']],
 };
@@ -85,14 +85,14 @@ ${offerTable(items, { tabs: TABS.addons })}
 ${faq([
     ['Can I use one brand\'s battery with another brand\'s power station?', 'Not as a plug-in add-on. Each maker uses its own connector and the power station has to recognize the battery. All of the batteries here are listed for the same maker\'s units only.'],
     ['Does an extra battery give me more power?', 'Usually not. It adds running time. The watts you can draw at once come from the inverter in the power station, so check that number if you need to start a pump or an air conditioner.'],
-    ['Why are so many sold out?', 'We show the stock each maker\'s own store reports. Popular sizes sell out, and some models are being replaced. We keep them in the list, below the ones you can order, so you can see what a fair price looks like.'],
+    ['Why are so many sold out?', 'We show the stock each maker\'s own store reports. Popular sizes sell out, and some models are being replaced. We keep them at the end of the list, so you can see what a fair price looks like. Anker SOLIX shares its prices with us but not its stock, so its batteries say “Check stock”.'],
     ['How much does an extra battery cost?', best ? `Today they run from ${usd(Math.min(...items.map((x) => x.price)))} to ${usd(Math.max(...items.map((x) => x.price)))}, depending on size. Per kWh, the range is ${round(Math.min(...items.map((x) => x.perKwh)))} to ${round(Math.max(...items.map((x) => x.perKwh)))}.` : 'Prices are being refreshed. Check back soon.'],
   ])}
 </div>`;
   return page({
     path: '/expansion-batteries/', body, crumbs: [['Add-on batteries', '/expansion-batteries/']], headline: 'Expansion batteries compared by price per kWh',
     title: `Power Station Expansion Batteries: Price per kWh (${month()})`,
-    description: `Every EcoFlow, Jackery, Bluetti and Goal Zero add-on battery ranked by price per kWh, with what each one fits and whether you can order it.${best ? ` From ${at(best)}.` : ''}`,
+    description: `EcoFlow, Jackery, Bluetti, Goal Zero and Anker add-on batteries ranked by price per kWh, with what each one fits and its stock.${best ? ` From ${at(best)}.` : ''}`,
   });
 }
 
@@ -100,15 +100,15 @@ export function systemsPage(d) {
   const items = rank(d.systems), v = cheapest(d.systems.filter((x) => x.v240)), big = cheapest(d.systems.filter((x) => x.v240 && x.wh >= 9950)), panel = cheapest(d.systems.filter((x) => x.panel));
   const body = `<div class="wrap">
 <h1>Whole-home battery backup kits compared</h1>
-${live(items, `<p class="lede">${big ? `The cheapest kit today with 10 kWh or more and 240V is the ${linkTo(big)}: ${usd(big.price)}, or ${at(big)}.` : 'Compare plug-in and panel-connected backup kits by price per kWh.'}</p>`)}
+${live(items, `<p class="lede">${big ? `The cheapest kit you can order today with 10 kWh or more and 240V is the ${linkTo(big)}: ${usd(big.price)}, or ${at(big)}.` : 'Compare plug-in and panel-connected backup kits by price per kWh.'}</p>`)}
 <p>These kits include the inverter, so they work on their own. Two things decide whether one can run your whole house: 240V output for big appliances, and a transfer switch or smart panel that feeds your home's circuits.</p>
 ${checked(items)}
 ${offerTable(items, { detail: 'power', tabs: TABS.systems })}
-<p class="hint">Watts are continuous output. “Ships later” means the store's listing mentions a pre-order or a later ship date, so check it before you pay.</p>
+<p class="hint">Watts are continuous output. “Ships later” means the store's listing mentions a pre-order or a later ship date, so check it before you pay. “Check stock” means the maker shares its prices with us but not its stock.</p>
 <h2>What to check before you order</h2>
 <ul>
 <li><b>240V or not.</b> Central air, well pumps, electric dryers and most electric water heaters need 240V. A 120V kit still covers a fridge, gas furnace, lights, internet and outlets.</li>
-<li><b>The cost of connecting it.</b> Kits with a panel or switch still need an electrician, which isn't in these prices.${panel ? ` The cheapest kit with a panel or switch included is the ${linkTo(panel)} at ${usd(panel.price)}.` : ''}</li>
+<li><b>The cost of connecting it.</b> Kits with a panel or switch still need an electrician, which isn't in these prices.${panel ? ` The cheapest one you can order with a panel or switch included is the ${linkTo(panel)} at ${usd(panel.price)}.` : ''}</li>
 <li><b>Output and storage are separate.</b> Watts decide what you can run at once. Kilowatt-hours decide for how long. <a href="/guides/what-size-battery-backup/">Work out both</a>.</li>
 <li><b>No federal tax credit any more.</b> The 30% home battery credit ended for installations finished after December 31, 2025, according to the ${ext(SOURCES.irs, 'IRS')}. Some store pages still mention it.</li>
 </ul>
@@ -130,7 +130,7 @@ ${faq([
   return page({
     path: '/whole-home-battery-backup/', body, crumbs: [['Whole-home kits', '/whole-home-battery-backup/']], headline: 'Whole-home battery backup kits compared',
     title: `Whole-Home Battery Backup Prices per kWh (${month()})`,
-    description: `Compare ${items.length} home battery backup kits from EcoFlow, Jackery, Bluetti and Goal Zero by price per kWh, output, 240V and stock.${v ? ` 240V kits from ${at(v)}.` : ''}`,
+    description: `Compare ${items.length} home battery backup kits from EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX by price per kWh, output and 240V.${v ? ` 240V kits from ${at(v)}.` : ''}`,
   });
 }
 
@@ -145,7 +145,7 @@ ${checked(items)}
 ${offerTable(items, { detail: 'kind', tabs: TABS.stock })}
 <h2>Sold out today</h2>
 ${out.length ? `<p>Don't wait on these if you need power soon: ${list(out.map((x) => esc(full(x))))}.</p>` : '<p>Nothing we track is sold out today.</p>'}
-<p class="hint">Stock is what each maker's own store reports. Amazon, Best Buy, Costco and others may still have a model that shows as sold out here.</p>
+<p class="hint">Stock is what each maker's own store reports. Amazon, Best Buy, Costco and others may still have a model that shows as sold out here. Anker SOLIX isn't on this page because it shares its prices with us but not its stock: see <a href="/anker-solix-expansion-battery/">its batteries</a> and <a href="/whole-home-battery-backup/">kits</a>.</p>
 </div>`;
   return page({
     path: '/in-stock/', body, crumbs: [['In stock', '/in-stock/']], headline: 'Backup batteries you can order today',
@@ -199,15 +199,28 @@ const BRANDS = [
     ],
     links: [['/expansion-batteries/', 'All add-on batteries', 'Goal Zero against the other brands'], ['/battery-compatibility/', 'Which battery fits?', 'Every power station we cover']],
   },
+  {
+    store: 'anker', path: '/anker-solix-expansion-battery/', h1: 'Anker SOLIX expansion battery prices and what each one fits', crumb: 'Anker SOLIX expansion batteries', title: 'Anker SOLIX Expansion Battery: Prices, Fit and Cost per kWh',
+    intro: 'Anker SOLIX makes a different battery for each family of power stations. Go by the full model name, because similar numbers don\'t always fit: the BP2000 (Gen 2) works with the C2000 Gen 2 but not the F2000.',
+    notes: [
+      ['The S5000 takes the BP5000 only.', 'Anker says older batteries such as the BP3800 and BP3000 don\'t work with it. It goes from 5 kWh up to 30 kWh, which is five extra batteries.'],
+      ['The BP3800 fits two units.', 'It works with the F3800 and the F3800 Plus, up to six per unit. That makes 26.9 kWh in all.'],
+      ['The C2000 Gen 2 takes one BP2000 (Gen 2).', 'That doubles it to 4,096 Wh.'],
+      ['An E10 already includes one B6000.', 'One Power Module runs up to five of them, or 30 kWh. Anker rates the E10 at 7,600 W with one battery, and at 10,000 W for up to 90 minutes with two or more.'],
+      ['The F3000 has its own battery too.', 'It isn\'t in the price list Anker shares with us, so we don\'t show a price for it.'],
+      ['Check stock before you count on a price.', 'Anker shares its prices with us but not its stock.'],
+    ],
+    links: [['/whole-home-battery-backup/', 'Whole-home kits', 'E10, S5000 and F3800 Plus against the other brands'], ['/guides/bundle-or-add-later/', 'Bundle or add later?', 'Anker SOLIX kits against separate batteries']],
+  },
 ];
 
 export function brandPages(d) {
   return Object.fromEntries(BRANDS.map((b) => {
-    const mine = d.addons.filter((x) => x.store === b.store), items = rank(mine), best = cheapest(mine), lead = mine.find((x) => x.leadAcid && x.price);
+    const mine = d.addons.filter((x) => x.store === b.store), items = rank(mine), best = cheapest(mine), low = cheapestListed(mine), lead = mine.find((x) => x.leadAcid && x.price);
     const brand = mine[0].brand;
     const body = `<div class="wrap">
 <h1>${b.h1}</h1>
-${live(items, `<p class="lede">${best ? `The cheapest ${brand} storage you can order today is the ${linkTo(best)}: ${usd(best.price)}, or ${at(best)}.` : `Every ${brand} add-on battery we track is sold out today. The prices below are what they cost when in stock.`}</p>`)}
+${live(items, `<p class="lede">${best ? `The cheapest ${brand} storage you can order today is the ${linkTo(best)}: ${usd(best.price)}, or ${at(best)}.` : low ? `The lowest price per kWh for ${brand} storage today is the ${linkTo(low)}: ${usd(low.price)}, or ${at(low)}. Check that it's in stock before you order.` : `Every ${brand} add-on battery we track is sold out today. The prices below are what they cost when in stock.`}</p>`)}
 <p>${b.intro}</p>
 ${checked(items)}
 ${offerTable(items)}
@@ -221,7 +234,7 @@ ${cards(b.links)}
 </div>`;
     return [b.path, page({
       path: b.path, body, title: b.title, crumbs: [['Add-on batteries', '/expansion-batteries/'], [b.crumb, b.path]], headline: b.h1,
-      description: `${brand} add-on battery prices per kWh, checked daily, with the power stations each one fits.${best ? ` From ${at(best)} today.` : ''}`,
+      description: `${brand} add-on battery prices per kWh, checked daily, with the power stations each one fits.${low ? ` From ${at(low)} today.` : ''}`,
     })];
   }));
 }
@@ -233,7 +246,7 @@ export function fitPage(d) {
   const rows = Object.values(stations).sort((a, b) => a.brand.localeCompare(b.brand) || a.unit.localeCompare(b.unit, 'en', { numeric: true }));
   const option = (r) => ({ unit: `${r.brand} ${r.unit}`, fits: r.items.map((x) => ({ id: x.id, name: full(x), size: size(x), price: x.price && usd(x.price), per: x.perKwh && !x.leadAcid ? round(x.perKwh) : null, stock: x.stock ? STOCK[x.stock] : 'No current price', max: x.max ?? null, warn: x.warn ?? null, url: x.url, store: x.brand })) });
   const brands = [...new Set(rows.map((r) => r.brand))];
-  const none = ['EcoFlow DELTA 3 Classic', 'EcoFlow DELTA 3 Max', 'EcoFlow DELTA 3 Ultra', 'Jackery HomePower 3000', 'Jackery Explorer 2000 v2', 'Bluetti Elite series'];
+  const none = ['EcoFlow DELTA 3 Classic', 'EcoFlow DELTA 3 Max', 'EcoFlow DELTA 3 Ultra', 'Jackery HomePower 3000', 'Jackery Explorer 2000 v2', 'Bluetti Elite series', 'Anker SOLIX C1000 Gen 2', 'Anker SOLIX S2000'];
   const body = `<div class="wrap">
 <h1>Which expansion battery fits your power station?</h1>
 <p class="lede">Pick your unit to see the batteries its maker lists for it, with today's price and stock.</p>
@@ -257,7 +270,7 @@ ${simpleTable(['Power station', 'Batteries that fit', 'Most per unit'], rows.map
   return page({
     path: '/battery-compatibility/', body, crumbs: [['Which battery fits?', '/battery-compatibility/']], headline: 'Which expansion battery fits your power station?',
     title: 'Expansion Battery Compatibility Chart: EcoFlow, Jackery, Bluetti',
-    description: `Find the extra battery that fits your power station. Covers ${rows.length} EcoFlow, Jackery, Bluetti and Goal Zero models, with live prices and stock.`,
+    description: `Find the extra battery that fits your power station. Covers ${rows.length} EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX models, with daily prices.`,
   });
 }
 

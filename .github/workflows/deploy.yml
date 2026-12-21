@@ -40,6 +40,9 @@ jobs:
         if: github.event_name != 'push'   # code pushes rebuild from saved prices
         continue-on-error: true   # a store that can't be read keeps its old prices
         run: node src/collect.js
+        env:   # the owner's Rakuten key, for stores that share prices there
+          RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
 
       - run: node src/build.js
 
