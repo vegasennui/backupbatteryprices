@@ -1,22 +1,22 @@
 {
  "/": {
-  "hash": "f210f9e6433f11b4",
+  "hash": "976c4d63eccec28e",
   "date": "2026-12-21"
  },
  "/expansion-batteries/": {
-  "hash": "5f83814e25d920c1",
+  "hash": "3d4b50f74c71da68",
   "date": "2026-12-21"
  },
  "/whole-home-battery-backup/": {
-  "hash": "8267437a25f549a0",
+  "hash": "561edf657220e425",
   "date": "2026-12-21"
  },
  "/in-stock/": {
-  "hash": "c30caaef9b68b043",
+  "hash": "1541e54a6a75b02c",
   "date": "2026-12-21"
  },
  "/battery-compatibility/": {
-  "hash": "3fbf860708d6a340",
+  "hash": "fc20ca25351932e4",
   "date": "2026-12-21"
  },
  "/ecoflow-extra-battery/": {
@@ -28,7 +28,7 @@
   "date": "2026-12-21"
  },
  "/bluetti-expansion-battery/": {
-  "hash": "0d7500772ec62341",
+  "hash": "964082b88f24fb9c",
   "date": "2026-12-21"
  },
  "/goal-zero-tank-battery/": {
@@ -56,15 +56,15 @@
   "date": "2026-12-21"
  },
  "/compare/apex-300-vs-delta-pro-3/": {
-  "hash": "3ddaaf74cc98e7c1",
+  "hash": "015373217444a53f",
   "date": "2026-12-21"
  },
  "/compare/b300k-vs-b500k/": {
-  "hash": "35a3d8a102d23e25",
+  "hash": "4866b245e9e3ee6f",
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "1c3ada7cdada443b",
+  "hash": "d822b91fb40eb1e5",
   "date": "2026-12-21"
  },
  "/guides/usable-capacity/": {
@@ -72,11 +72,11 @@
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "2814fdc0a1de09e5",
+  "hash": "7c6c3403f1b42c5d",
   "date": "2026-12-21"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "2ee8f7c8d1a2da5d",
+  "hash": "5611f07586820c53",
   "date": "2026-12-21"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
@@ -112,7 +112,7 @@
   "date": "2026-12-19"
  },
  "/disclosure/": {
-  "hash": "e9c4e22c54fddfc8",
+  "hash": "8f32fb7980405815",
   "date": "2026-12-21"
  },
  "/privacy/": {
