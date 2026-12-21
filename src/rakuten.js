@@ -38,6 +38,25 @@ async function call(url, options) {
   return res;
 }
 
+// Rakuten's pages can overlap: on Dec 20, 2026 an unsorted read of 213 products repeated 22 and
+// left out 22 others. So ask for a fixed order, drop repeats, and read again in another order
+// until every product has turned up. `getPage(order, n)` returns one page of XML.
+const ORDERS = ['sort=productname&sorttype=asc', 'sort=productname&sorttype=dsc', 'sort=retailprice&sorttype=asc', 'sort=retailprice&sorttype=dsc'];
+export async function readAll(getPage) {
+  const found = new Map();
+  let total = 0;
+  for (const order of ORDERS) {
+    for (let n = 1, pages = 1; n <= pages && n <= 20; n++) {
+      const xml = await getPage(order, n);
+      pages = Number(field(xml, 'TotalPages')) || 1;
+      total = Number(field(xml, 'TotalMatches')) || 0;
+      for (const p of parseProducts(xml)) found.set([p.sku, p.handle, p.variant].join('|'), p);
+    }
+    if (found.size >= total) break;
+  }
+  return { products: [...found.values()], total };
+}
+
 export async function readProducts(mid, { RAKUTEN_CLIENT_ID: id, RAKUTEN_CLIENT_SECRET: secret } = process.env) {
   if (!id || !secret) throw new Error('RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET are not set');
   const key = Buffer.from(`${id.trim()}:${secret.trim()}`).toString('base64');
@@ -45,13 +64,11 @@ export async function readProducts(mid, { RAKUTEN_CLIENT_ID: id, RAKUTEN_CLIENT_
     method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/x-www-form-urlencoded' }, body: `scope=${CHANNEL}`,
   })).json();
   if (!token) throw new Error('Rakuten gave no access token');
-  const products = [];
-  for (let n = 1, pages = 1; n <= pages && n <= 20; n++) {
-    const xml = await (await call(`${API}/productsearch/1.0?mid=${mid}&max=100&pagenumber=${n}`, { headers: { authorization: `Bearer ${token}` } })).text();
-    pages = Number(field(xml, 'TotalPages')) || 1;
-    products.push(...parseProducts(xml));
-    await pause(1500);
-  }
+  const { products, total } = await readAll(async (order, n) => {
+    await pause(1000);
+    return (await call(`${API}/productsearch/1.0?mid=${mid}&max=100&pagenumber=${n}&${order}`, { headers: { authorization: `Bearer ${token}` } })).text();
+  });
+  console.log(`Rakuten ${mid}: ${products.length} different products read, ${total} listed`);
   return products;
 }
 
