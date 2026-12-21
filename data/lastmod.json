@@ -1,26 +1,26 @@
 {
  "/": {
-  "hash": "317660b6b8d7b938",
+  "hash": "f210f9e6433f11b4",
   "date": "2026-12-21"
  },
  "/expansion-batteries/": {
-  "hash": "501649819a2f74c5",
+  "hash": "5f83814e25d920c1",
   "date": "2026-12-21"
  },
  "/whole-home-battery-backup/": {
-  "hash": "aa0c20ea32862793",
+  "hash": "8267437a25f549a0",
   "date": "2026-12-21"
  },
  "/in-stock/": {
-  "hash": "9af442ee9dd9f056",
+  "hash": "c30caaef9b68b043",
   "date": "2026-12-21"
  },
  "/battery-compatibility/": {
-  "hash": "45d4295a12a69ac5",
+  "hash": "3fbf860708d6a340",
   "date": "2026-12-21"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "b2da4a836a97af9c",
+  "hash": "29adf2b0e57150b1",
   "date": "2026-12-21"
  },
  "/jackery-battery-pack/": {
@@ -40,23 +40,23 @@
   "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-delta-pro-ultra-x/": {
-  "hash": "dc1807e7ddb2d1a4",
+  "hash": "eef525a080af12f2",
   "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-jackery-5000-plus/": {
-  "hash": "28b108e5e627fa88",
+  "hash": "02002cf8c609c644",
   "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-delta-pro-ultra/": {
-  "hash": "a3d0307b9064937a",
+  "hash": "93e74b035c9aec95",
   "date": "2026-12-21"
  },
  "/compare/titan-5000-vs-plus-vs-classic/": {
-  "hash": "106e00b0b617da94",
+  "hash": "57539d145cfd920b",
   "date": "2026-12-21"
  },
  "/compare/apex-300-vs-delta-pro-3/": {
-  "hash": "2239eb3111bf7fd5",
+  "hash": "3ddaaf74cc98e7c1",
   "date": "2026-12-21"
  },
  "/compare/b300k-vs-b500k/": {
@@ -64,7 +64,7 @@
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "65e303307efc93f7",
+  "hash": "1c3ada7cdada443b",
   "date": "2026-12-21"
  },
  "/guides/usable-capacity/": {
@@ -72,11 +72,11 @@
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "26d83ea32829e25e",
+  "hash": "2814fdc0a1de09e5",
   "date": "2026-12-21"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "ab28d0d8ceb16d72",
+  "hash": "2ee8f7c8d1a2da5d",
   "date": "2026-12-21"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
@@ -112,7 +112,7 @@
   "date": "2026-12-19"
  },
  "/disclosure/": {
-  "hash": "efe6fa07e70ae729",
+  "hash": "e9c4e22c54fddfc8",
   "date": "2026-12-21"
  },
  "/privacy/": {
