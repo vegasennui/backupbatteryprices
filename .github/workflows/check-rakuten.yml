@@ -1,0 +1,28 @@
+# Prints a partner store's products and prices from Rakuten, to check them by eye.
+# Changes nothing. Start it from the Actions tab.
+name: Check Rakuten prices
+
+on:
+  workflow_dispatch:
+    inputs:
+      advertiser:
+        description: Rakuten advertiser number (Anker SOLIX is 53552)
+        default: '53552'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node src/rakuten.js "$ADVERTISER"
+        env:
+          ADVERTISER: ${{ inputs.advertiser }}
+          RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
+          RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
