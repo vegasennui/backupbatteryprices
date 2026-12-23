@@ -1,27 +1,27 @@
 {
  "/": {
-  "hash": "0fd80772e6f5285a",
-  "date": "2026-12-22"
+  "hash": "4ee12df2b284f89b",
+  "date": "2026-12-23"
  },
  "/expansion-batteries/": {
-  "hash": "e743ff30d2852c97",
-  "date": "2026-12-22"
+  "hash": "3d4b50f74c71da68",
+  "date": "2026-12-23"
  },
  "/whole-home-battery-backup/": {
   "hash": "1d1f9883d9d29906",
   "date": "2026-12-21"
  },
  "/in-stock/": {
-  "hash": "7a1c7491a82f7918",
-  "date": "2026-12-22"
+  "hash": "19b95fb14c16dd92",
+  "date": "2026-12-23"
  },
  "/battery-compatibility/": {
-  "hash": "dc1a1869a4495949",
-  "date": "2026-12-22"
+  "hash": "7ba032af7948e2f7",
+  "date": "2026-12-23"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "26bc86420221726c",
-  "date": "2026-12-22"
+  "hash": "29adf2b0e57150b1",
+  "date": "2026-12-23"
  },
  "/jackery-battery-pack/": {
   "hash": "cc66077c5b8ed529",
@@ -32,8 +32,8 @@
   "date": "2026-12-21"
  },
  "/goal-zero-tank-battery/": {
-  "hash": "0bffc1d66e85d205",
-  "date": "2026-12-21"
+  "hash": "a6d80fa8e13e758c",
+  "date": "2026-12-23"
  },
  "/anker-solix-expansion-battery/": {
   "hash": "4a32de23bc909ce0",
@@ -64,20 +64,20 @@
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "32f7b39319178167",
-  "date": "2026-12-22"
+  "hash": "e4d6a76bfb8e7dcd",
+  "date": "2026-12-23"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "86bece55354703a5",
-  "date": "2026-12-22"
+  "hash": "fbc6e7f2d3b28314",
+  "date": "2026-12-23"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "26d77fc2b52eb5cf",
-  "date": "2026-12-22"
+  "hash": "1e03795f0181a506",
+  "date": "2026-12-23"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
   "hash": "82c8ba87f0e52c53",
@@ -120,7 +120,7 @@
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "a1f5e5368cb7620c",
-  "date": "2026-12-21"
+  "hash": "46b079b2f0a4e9ed",
+  "date": "2026-12-23"
  }
 }
