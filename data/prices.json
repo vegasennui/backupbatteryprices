@@ -1,6 +1,6 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-23T19:17:07.948Z",
+  "checkedAt": "2026-12-24T19:13:01.978Z",
   "items": {
    "river-3-plus-eb300": {
     "price": 149,
@@ -35,7 +35,8 @@
    "delta-pro-ultra-eb": {
     "price": 2399,
     "available": true,
-    "v": 54732348719177
+    "v": 54732348719177,
+    "later": true
    },
    "titan-battery": {
     "price": 2299,
@@ -153,18 +154,13 @@
    },
    "delta-3-ultra": {
     "price": 1499,
-    "available": true,
+    "available": false,
     "v": 55609357140041
    },
    "delta-3-ultra-plus": {
     "price": 1699,
     "available": false,
     "v": 55612118532169
-   },
-   "delta-2-max": {
-    "price": 1049,
-    "available": false,
-    "v": 54615943512137
    },
    "kit-delta-3-ultra-plus": {
     "price": 2399,
@@ -194,7 +190,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-23T19:17:10.154Z",
+  "checkedAt": "2026-12-24T19:13:04.289Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -290,7 +286,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-23T19:17:15.687Z",
+  "checkedAt": "2026-12-24T19:13:09.593Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -329,17 +325,17 @@
    },
    "apex-300": {
     "price": 1699,
-    "available": false,
+    "available": true,
     "v": 47351562174683
    },
    "apex-300-b300k": {
     "price": 2799,
-    "available": false,
+    "available": true,
     "v": 47351725687003
    },
    "apex-300-b500k": {
-    "price": 3699,
-    "available": false,
+    "price": 3799,
+    "available": true,
     "v": 47914967859419
    },
    "apex-200": {
@@ -415,7 +411,7 @@
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-23T19:17:21.176Z",
+  "checkedAt": "2026-12-24T19:13:15.168Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -455,7 +451,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-23T19:17:26.686Z",
+  "checkedAt": "2026-12-24T19:13:20.610Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -530,7 +526,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-23T19:17:28.980Z",
+  "checkedAt": "2026-12-24T19:13:22.930Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
@@ -610,7 +606,7 @@
   }
  },
  "anker": {
-  "checkedAt": "2026-12-23T19:17:35.458Z",
+  "checkedAt": "2026-12-24T19:13:29.771Z",
   "items": {
    "bp2000-gen2": {
     "price": 899.99,
