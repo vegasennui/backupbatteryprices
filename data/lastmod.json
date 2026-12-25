@@ -1,27 +1,27 @@
 {
  "/": {
-  "hash": "2a54bdc4669c861b",
-  "date": "2026-12-24"
+  "hash": "0bb1377dadd081c7",
+  "date": "2026-12-25"
  },
  "/expansion-batteries/": {
-  "hash": "af4008e1ceb31355",
-  "date": "2026-12-24"
+  "hash": "792f7f8e4967b092",
+  "date": "2026-12-25"
  },
  "/whole-home-battery-backup/": {
-  "hash": "1a2e8cb3bc1ef7de",
-  "date": "2026-12-24"
+  "hash": "601d2eb5b680d4f4",
+  "date": "2026-12-25"
  },
  "/in-stock/": {
-  "hash": "cd32bcda2ade611a",
-  "date": "2026-12-24"
+  "hash": "b932d8af7f5ba1b6",
+  "date": "2026-12-25"
  },
  "/battery-compatibility/": {
-  "hash": "1aeee2bd4c715e78",
-  "date": "2026-12-24"
+  "hash": "76929348cc51a484",
+  "date": "2026-12-25"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "2a6a797abecc7095",
-  "date": "2026-12-24"
+  "hash": "0f4ecea45d61b722",
+  "date": "2026-12-25"
  },
  "/jackery-battery-pack/": {
   "hash": "cc66077c5b8ed529",
@@ -40,52 +40,52 @@
   "date": "2026-12-21"
  },
  "/compare/delta-pro-ultra-vs-delta-pro-ultra-x/": {
-  "hash": "f6eb33acf7b61419",
-  "date": "2026-12-24"
+  "hash": "51437dfb528181f7",
+  "date": "2026-12-25"
  },
  "/compare/delta-pro-ultra-vs-jackery-5000-plus/": {
   "hash": "f5a5db9bbd7f1ed9",
   "date": "2026-12-24"
  },
  "/compare/titan-5000-vs-delta-pro-ultra/": {
-  "hash": "09dbbabc792b1a99",
-  "date": "2026-12-24"
+  "hash": "2025b5b3f342590c",
+  "date": "2026-12-25"
  },
  "/compare/titan-5000-vs-plus-vs-classic/": {
   "hash": "5e7517776fc3dbb9",
   "date": "2026-12-21"
  },
  "/compare/apex-300-vs-delta-pro-3/": {
-  "hash": "cfeb666fe2273360",
-  "date": "2026-12-24"
+  "hash": "3a04258cd9b4db12",
+  "date": "2026-12-25"
  },
  "/compare/b300k-vs-b500k/": {
   "hash": "4866b245e9e3ee6f",
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "d8053684f5f9eb0b",
-  "date": "2026-12-24"
+  "hash": "6ebc5737639ade81",
+  "date": "2026-12-25"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "447181a5ad371d32",
-  "date": "2026-12-24"
+  "hash": "86bece55354703a5",
+  "date": "2026-12-25"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "484a6abe6bf0bfc4",
-  "date": "2026-12-24"
+  "hash": "1254b79083b5d25f",
+  "date": "2026-12-25"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
   "hash": "82c8ba87f0e52c53",
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/": {
-  "hash": "47076231097a8da0",
-  "date": "2026-12-21"
+  "hash": "e6c44b6057c558b8",
+  "date": "2026-12-25"
  },
  "/lifepo4-batteries/12v-100ah/": {
   "hash": "f0ef92661882abcb",
@@ -100,8 +100,8 @@
   "date": "2026-12-21"
  },
  "/lifepo4-batteries/48v-100ah/": {
-  "hash": "d905c9919cc3d174",
-  "date": "2026-12-21"
+  "hash": "afdd1f3d34714e80",
+  "date": "2026-12-25"
  },
  "/how-we-compare/": {
   "hash": "180b2fa52a419e86",
@@ -120,7 +120,7 @@
   "date": "2026-12-19"
  },
  "/price-data/": {
-  "hash": "46b079b2f0a4e9ed",
-  "date": "2026-12-23"
+  "hash": "a1f5e5368cb7620c",
+  "date": "2026-12-25"
  }
 }
