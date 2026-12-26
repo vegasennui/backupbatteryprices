@@ -1,6 +1,6 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-25T18:58:18.259Z",
+  "checkedAt": "2026-12-26T17:50:11.971Z",
   "items": {
    "river-3-plus-eb300": {
     "price": 149,
@@ -13,7 +13,7 @@
     "v": 41636546216009
    },
    "delta-3-eb": {
-    "price": 389,
+    "price": 409,
     "available": true,
     "v": 41631849971785
    },
@@ -83,15 +83,13 @@
    },
    "delta-pro-ultra": {
     "price": 4399,
-    "available": true,
-    "v": 40758830071881,
-    "later": true
+    "available": false,
+    "v": 40758830071881
    },
    "delta-pro-ultra-12": {
     "price": 6499,
-    "available": true,
-    "v": 41748275626057,
-    "later": true
+    "available": false,
+    "v": 41748275626057
    },
    "delta-pro-ultra-panel": {
     "price": 5899,
@@ -153,7 +151,7 @@
    },
    "delta-3-ultra": {
     "price": 1499,
-    "available": true,
+    "available": false,
     "v": 55609357140041
    },
    "delta-3-ultra-plus": {
@@ -189,7 +187,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-25T18:58:20.465Z",
+  "checkedAt": "2026-12-26T17:50:14.215Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -284,7 +282,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-25T18:58:26.100Z",
+  "checkedAt": "2026-12-26T17:50:19.650Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -409,7 +407,7 @@
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-25T18:58:31.365Z",
+  "checkedAt": "2026-12-26T17:50:25.199Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -449,7 +447,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-25T18:58:36.914Z",
+  "checkedAt": "2026-12-26T17:50:30.762Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -524,7 +522,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-25T18:58:39.202Z",
+  "checkedAt": "2026-12-26T17:50:32.960Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
@@ -604,7 +602,7 @@
   }
  },
  "anker": {
-  "checkedAt": "2026-12-25T18:58:45.131Z",
+  "checkedAt": "2026-12-26T17:50:39.347Z",
   "items": {
    "bp2000-gen2": {
     "price": 899.99,
