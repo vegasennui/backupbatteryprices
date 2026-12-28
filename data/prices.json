@@ -1,6 +1,6 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-27T18:13:44.745Z",
+  "checkedAt": "2026-12-28T22:57:14.977Z",
   "items": {
    "river-3-plus-eb300": {
     "price": 149,
@@ -14,12 +14,12 @@
    },
    "delta-3-eb": {
     "price": 409,
-    "available": true,
+    "available": false,
     "v": 41631849971785
    },
    "delta-3-max-plus-eb": {
     "price": 899,
-    "available": false,
+    "available": true,
     "v": 55069632790601
    },
    "delta-2-max-eb": {
@@ -187,7 +187,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-27T18:13:47.007Z",
+  "checkedAt": "2026-12-28T22:57:17.231Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -282,7 +282,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-27T18:13:52.255Z",
+  "checkedAt": "2026-12-28T22:57:22.502Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -407,7 +407,7 @@
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-27T18:13:57.788Z",
+  "checkedAt": "2026-12-28T22:57:27.990Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -447,7 +447,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-27T18:14:03.413Z",
+  "checkedAt": "2026-12-28T22:57:33.744Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -522,7 +522,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-27T18:14:05.653Z",
+  "checkedAt": "2026-12-28T22:57:36.085Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
@@ -530,7 +530,7 @@
     "v": 41413894471770
    },
    "rd-12-100-low": {
-    "price": 242.99,
+    "price": 259.99,
     "available": true,
     "v": 41538217672794
    },
@@ -602,7 +602,7 @@
   }
  },
  "anker": {
-  "checkedAt": "2026-12-27T18:14:11.814Z",
+  "checkedAt": "2026-12-28T22:57:42.733Z",
   "items": {
    "bp2000-gen2": {
     "price": 899.99,
