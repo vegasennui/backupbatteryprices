@@ -1,23 +1,23 @@
 {
  "/": {
-  "hash": "096ddca97d6ec9d3",
-  "date": "2026-12-28"
+  "hash": "5c5200e19929b0a4",
+  "date": "2026-12-30"
  },
  "/expansion-batteries/": {
-  "hash": "0094e0a8907f5913",
-  "date": "2026-12-28"
+  "hash": "f1a1a17813902bc2",
+  "date": "2026-12-30"
  },
  "/whole-home-battery-backup/": {
-  "hash": "6d85642ad81a3c8f",
-  "date": "2026-12-26"
+  "hash": "c3d36e8fe8aea64f",
+  "date": "2026-12-30"
  },
  "/in-stock/": {
   "hash": "a849c509b89941f5",
   "date": "2026-12-29"
  },
  "/battery-compatibility/": {
-  "hash": "8c4f7c8c11b2d5af",
-  "date": "2026-12-28"
+  "hash": "f0519d3131f6a48e",
+  "date": "2026-12-30"
  },
  "/ecoflow-extra-battery/": {
   "hash": "9e3f7aa6ccb560d1",
@@ -36,8 +36,8 @@
   "date": "2026-12-23"
  },
  "/anker-solix-expansion-battery/": {
-  "hash": "4a32de23bc909ce0",
-  "date": "2026-12-21"
+  "hash": "859a37674b77bffa",
+  "date": "2026-12-30"
  },
  "/compare/delta-pro-ultra-vs-delta-pro-ultra-x/": {
   "hash": "359ef85940f500ff",
@@ -64,20 +64,20 @@
   "date": "2026-12-21"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "a96efbb213fafe5a",
-  "date": "2026-12-29"
+  "hash": "4dd1c722e223aee2",
+  "date": "2026-12-30"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "c78746cc1941e7e9",
-  "date": "2026-12-29"
+  "hash": "f4c741c81a180054",
+  "date": "2026-12-30"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "c110d943c0bb94fc",
-  "date": "2026-12-29"
+  "hash": "aa7e6b0a3b28f049",
+  "date": "2026-12-30"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
   "hash": "82c8ba87f0e52c53",
