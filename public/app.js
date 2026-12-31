@@ -62,7 +62,7 @@ document.querySelectorAll('[data-fit]').forEach((form) => {
     const most = u.add === 1 ? 'one extra battery' : `up to ${u.add} extra batteries`;
     const parts = [el('p', u.add ? `The ${u.unit} takes ${most}${u.most ? `, for ${u.most} in all` : ''}.${u.addNote ? ` ${u.addNote}.` : ''}` : `Check the store page for how many batteries the ${u.unit} takes.`)];
     if (n) parts.push(el('p', n === 1 ? 'This one works with it:' : 'These work with it:', { className: 'sub-head' }), list);
-    if (u.older) parts.push(el('p', `It ${n ? 'also ' : ''}works with ${u.older}. EcoFlow's US store no longer sells ${/ and /.test(u.older) ? 'them' : 'it'} new.`));
+    if (u.older) parts.push(el('p', `It ${n ? 'also ' : ''}works with ${u.older}. ${u.brand}'s US store no longer sells ${/ and /.test(u.older) ? 'them' : 'it'} new.`));
     out.replaceChildren(...parts);
   };
   form.addEventListener('change', run);

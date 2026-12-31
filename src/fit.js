@@ -56,7 +56,7 @@ const NOTES = {
 <li><b>“Plus” is the expandable version.</b> EcoFlow lists no extra battery for the DELTA 3 Classic, and we found none for the DELTA 3 Max or DELTA 3 Ultra.</li>
 </ul>`,
   jackery: `<ul>
-<li><b>Version 2 isn't version 1.</b> The Battery Pack 1000 Plus fits the first Explorer 1000 Plus, not the HomePower 1000 Plus v2.</li>
+<li><b>Version 2 isn't version 1.</b> The Battery Pack 1000 Plus fits the first Explorer 1000 Plus, not the HomePower 1000 Plus v2. The Battery Pack 2000 Plus v2 fits the two v2 HomePower units, and Jackery doesn't list it for the older Explorer 2000 Plus.</li>
 <li><b>No battery pack:</b> we found none listed for the HomePower 3000 or Explorer 2000 v2.</li>
 </ul>`,
   bluetti: `<ul>
@@ -74,7 +74,7 @@ const NOTES = {
 
 const buy = (x) => `<a href="${esc(x.url)}" target="_blank" rel="sponsored nofollow noopener" data-store="${esc(x.brand)}" data-product="${x.id}">${esc(x.name)}</a>`;
 const battery = ({ x, need }) => `<li>${buy(x)} <span class="fit-size">${size(x)}</span>${x.price ? ` <span class="fit-price" data-checked="${x.checkedAt}"><b>${usd(x.price)}</b> <span class="stock stock-${x.stock}">${STOCK[x.stock]}</span></span>` : ''}${need ? `<span class="sub">Needs ${esc(need)}.</span>` : ''}${x.warn ? `<span class="sub">${esc(x.warn)}</span>` : ''}</li>`;
-const old = (r) => (r.older ? `<li class="sub">${r.items.length ? 'Also works' : 'Works'}: ${esc(list(r.older.map((k) => OLDER[k])))}. EcoFlow's US store no longer sells ${r.older.length > 1 ? 'them' : 'it'} new.</li>` : '');
+const old = (r) => (r.older ? `<li class="sub">${r.items.length ? 'Also works' : 'Works'}: ${esc(list(r.older.map((k) => OLDER[k])))}. ${r.brand}'s US store no longer sells ${r.older.length > 1 ? 'them' : 'it'} new.</li>` : '');
 
 function chart(rows) {
   const cell = (label, html) => `<td data-label="${label}">${html}</td>`;
@@ -91,7 +91,7 @@ export function fitPage(d) {
   const groups = GROUPS.map(([store, title, path]) => ({ store, title, path, brand: all.find((r) => r.store === store).brand, rows: all.filter((r) => r.store === store).sort((a, b) => a.unit.localeCompare(b.unit, 'en', { numeric: true })) }));
   const rows = groups.flatMap((g) => g.rows);
   const option = (r) => ({
-    unit: `${r.brand} ${r.unit}`, add: r.add ?? null, addNote: r.addNote ?? null, most: r.most ? size({ wh: r.most, rounded: r.rounded }) : null, older: r.older ? list(r.older.map((k) => OLDER[k])) : null,
+    brand: r.brand, unit: `${r.brand} ${r.unit}`, add: r.add ?? null, addNote: r.addNote ?? null, most: r.most ? size({ wh: r.most, rounded: r.rounded }) : null, older: r.older ? list(r.older.map((k) => OLDER[k])) : null,
     fits: r.items.map(({ x, need }) => ({ id: x.id, name: full(x), size: size(x), price: x.price && usd(x.price), per: x.perKwh && !x.leadAcid ? round(x.perKwh) : null, stock: x.stock ?? null, checkedAt: x.price ? x.checkedAt : null, need, warn: x.warn ?? null, url: x.url, store: x.brand })),
   });
   const body = `<div class="wrap">
@@ -124,7 +124,7 @@ ${cards([
     ['/guides/extra-battery-or-second-power-station/', 'Extra battery or second unit?', 'Sometimes a whole power station costs less'],
     ['/guides/bundle-or-add-later/', 'Bundle or add later?', 'What waiting to add a battery costs'],
   ])}
-<p class="hint">Fit and limits come from the makers, not from our own tests. EcoFlow's were checked on December 30, 2026 against its ${ext(SOURCES.fitPages, 'DELTA 3 Max Plus')} and ${ext(SOURCES.fitUltra, 'DELTA 3 Ultra Plus')} compatibility pages, its ${ext(SOURCES.fitFaq, 'support answers')} and its ${ext(SOURCES.fitGuide, 'extra battery guide')}. Bluetti's limits come from the ${ext(SOURCES.fitBluetti, 'questions on its B500K page')}, read the same day. The other brands' were read on their product pages in December 2026. “Most storage” is our sum: the power station plus the most of its largest battery. Makers change these lists, so check that the store page names your exact model. Spotted a mistake? <a href="mailto:${SITE.email}">Tell us</a>.</p>
+<p class="hint">Fit and limits come from the makers, not from our own tests. EcoFlow's were checked on December 30, 2026 against its ${ext(SOURCES.fitPages, 'DELTA 3 Max Plus')} and ${ext(SOURCES.fitUltra, 'DELTA 3 Ultra Plus')} compatibility pages, its ${ext(SOURCES.fitFaq, 'support answers')} and its ${ext(SOURCES.fitGuide, 'extra battery guide')}. Bluetti's limits come from the ${ext(SOURCES.fitBluetti, 'questions on its B500K page')}, read the same day. Jackery's come from its ${ext(SOURCES.fitJackery, 'help pages')}, also the same day. The other brands' were read on their product pages in December 2026. “Most storage” is our sum: the power station plus the most of its largest battery. Makers change these lists, so check that the store page names your exact model. Spotted a mistake? <a href="mailto:${SITE.email}">Tell us</a>.</p>
 </div>`;
   return page({
     path: '/battery-compatibility/', body, crumbs: [['Which battery fits?', '/battery-compatibility/']], headline: 'Extra battery compatibility chart for power stations',

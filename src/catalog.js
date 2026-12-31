@@ -85,6 +85,7 @@ export const UNITS = {
     'TITAN 5000 Classic': { wh: 5000, add: 5, rounded: true },
   },
   jackery: {
+    'Explorer 1000 Plus': { wh: 1264, add: 3 }, 'Explorer 2000 Plus': { wh: 2042.8, add: 5, most: 12256.8, older: ['jackery-2000-plus'] },
     'Explorer 5000 Plus': { wh: 5040 }, 'HomePower 1000 Plus v2': { wh: 1024 }, 'HomePower 2000 Plus v2': { wh: 2048 },
     'HomePower 3600 Plus': { wh: 3584 }, 'HomePower 3600 Pro Max': { wh: 3584 },
   },
@@ -101,6 +102,7 @@ export const UNITS = {
 };
 export const OLDER = {
   'delta-2': 'the DELTA 2 Extra Battery (1 kWh)', 'delta-max': 'the DELTA Max Extra Battery (2 kWh)', 'delta-pro': 'the DELTA Pro Extra Battery (3.6 kWh)',
+  'jackery-2000-plus': 'the Battery Pack 2000 Plus (2.04 kWh)',
 };
 
 // ---- Home backup systems: inverter plus battery, sold as one kit.
@@ -288,6 +290,7 @@ export const SOURCES = {
   fitFaq: 'https://www.ecoflow.com/us/support/faq?category=ecoflow-delta-3-plus',
   fitGuide: 'https://us.ecoflow.com/pages/smart-extra-batteries',
   fitBluetti: 'https://www.bluettipower.com/products/b500k-for-ac300-ac200l',
+  fitJackery: 'https://faq.jackery.com/hc/en-us/articles/57564469172251-Jackery-Battery-Pack-2000-Plus',
   usable: 'https://www.outdoorgearlab.com/topics/camping-and-hiking/best-power-station',
   installed: 'https://www.energysage.com/energy-storage/how-much-do-batteries-cost/',
   irs: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb',

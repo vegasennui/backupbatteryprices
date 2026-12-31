@@ -123,7 +123,7 @@ test('battery limits follow the power station, not the battery', () => {
   // Totals the makers publish: 2-6, 1-5, 2-10, 3-11, 4-12, 4-12, 6-30 kWh and 858 Wh.
   for (const [unit, most] of [['DELTA 2 Max', 6144], ['DELTA 3', 5120], ['DELTA 3 Plus', 5120], ['DELTA 3 Max Plus', 10240], ['DELTA 3 Ultra Plus', 11264], ['DELTA 3800 Gen4', 11955], ['DELTA Pro 3', 12288], ['DELTA Pro', 10800], ['DELTA Pro Ultra', 30720], ['DELTA Pro Ultra X', 61440], ['TITAN 5000', 30000], ['RIVER 3 Plus', 858], ['E10', 30720],
     // Bluetti: 99.84 kWh is three Apex 200s with 18 batteries, and an AC200L reaches 12,288 Wh.
-    ['Apex 200', 99840 / 3], ['Apex 300', 33484.8], ['AC200L', 12288], ['AC300', 20480], ['AC500', 30720]]) assert.equal(Math.round(of(unit).most * 10) / 10, most, unit);
+    ['Apex 200', 99840 / 3], ['Apex 300', 33484.8], ['AC200L', 12288], ['Explorer 1000 Plus', 5056], ['Explorer 2000 Plus', 12256.8], ['AC300', 20480], ['AC500', 30720]]) assert.equal(Math.round(of(unit).most * 10) / 10, most, unit);
   // Older DELTA Pro batteries work with the Pro 3. The reverse does not.
   assert.deepEqual(of('DELTA Pro 3').older, ['delta-pro']); assert.equal(of('DELTA Pro').items.length, 0);
   for (const x of ADDONS) assert.ok(!Object.keys(x.adapter ?? {}).some((u) => x.fits.includes(u)), x.id);
