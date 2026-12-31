@@ -1,11 +1,11 @@
 {
  "/": {
-  "hash": "5c5200e19929b0a4",
-  "date": "2026-12-30"
+  "hash": "e640540e42923080",
+  "date": "2026-12-31"
  },
  "/expansion-batteries/": {
-  "hash": "f1a1a17813902bc2",
-  "date": "2026-12-30"
+  "hash": "9c6694fe52a261a6",
+  "date": "2026-12-31"
  },
  "/whole-home-battery-backup/": {
   "hash": "c3d36e8fe8aea64f",
@@ -16,28 +16,28 @@
   "date": "2026-12-29"
  },
  "/battery-compatibility/": {
-  "hash": "f0519d3131f6a48e",
-  "date": "2026-12-30"
+  "hash": "884f3ec3434274b2",
+  "date": "2026-12-31"
  },
  "/ecoflow-extra-battery/": {
-  "hash": "9e3f7aa6ccb560d1",
-  "date": "2026-12-28"
+  "hash": "5459c0939d39eda9",
+  "date": "2026-12-31"
  },
  "/jackery-battery-pack/": {
-  "hash": "cc66077c5b8ed529",
-  "date": "2026-12-21"
+  "hash": "8fb068a833a8378f",
+  "date": "2026-12-31"
  },
  "/bluetti-expansion-battery/": {
-  "hash": "964082b88f24fb9c",
-  "date": "2026-12-21"
+  "hash": "9c51fa10db1904f3",
+  "date": "2026-12-31"
  },
  "/goal-zero-tank-battery/": {
-  "hash": "a6d80fa8e13e758c",
-  "date": "2026-12-23"
+  "hash": "63e749c6c0fc8576",
+  "date": "2026-12-31"
  },
  "/anker-solix-expansion-battery/": {
-  "hash": "859a37674b77bffa",
-  "date": "2026-12-30"
+  "hash": "0cefb8defe8d43ba",
+  "date": "2026-12-31"
  },
  "/compare/delta-pro-ultra-vs-delta-pro-ultra-x/": {
   "hash": "359ef85940f500ff",
@@ -60,8 +60,8 @@
   "date": "2026-12-25"
  },
  "/compare/b300k-vs-b500k/": {
-  "hash": "4866b245e9e3ee6f",
-  "date": "2026-12-21"
+  "hash": "3ecabbb64783dfce",
+  "date": "2026-12-31"
  },
  "/guides/what-size-battery-backup/": {
   "hash": "4dd1c722e223aee2",
