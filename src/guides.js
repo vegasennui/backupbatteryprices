@@ -35,6 +35,7 @@ export function sizePage(d) {
 </form>
 ${checked(d.systems)}
 <p class="hint">The watts and hours are typical starting points we chose. Yours may differ a lot, so change them to match your labels, or measure with a plug-in meter. Motors such as pumps and air conditioners need two to three times their running watts for a moment when they start.</p>
+<figure><img src="/photos/kitchen-outage-1200.webp" srcset="/photos/kitchen-outage-640.webp 640w, /photos/kitchen-outage-1200.webp 1200w" sizes="(max-width: 780px) 94vw, 720px" width="1200" height="800" loading="lazy" alt="A kitchen at night during an outage, with a power station on the floor running the fridge and a lamp"><figcaption>Illustration: a fridge and a lamp need far less than a whole house.</figcaption></figure>
 <h2>How the math works</h2>
 <ol>
 <li><b>Energy:</b> watts × hours for each item, added up. A 150 W fridge running 10 hours out of 24 uses 1,500 Wh.</li>

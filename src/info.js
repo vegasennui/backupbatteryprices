@@ -52,6 +52,7 @@ export function infoPages(d) {
 <li><b>No pretend reviews.</b> We don't test batteries. When we quote a test, we name who ran it and link to it.</li>
 <li><b>Old prices disappear.</b> After ${MAX_AGE_HOURS} hours without a fresh check, we hide them. More in <a href="/how-we-compare/">our method</a>.</li>
 </ul>
+<p>The photos on our pages are illustrations made with AI. They don't show any product we compare.</p>
 <p>Contact: ${mail}</p>`),
 
     article('/disclosure/', 'Disclosure', 'Affiliate Disclosure | BackupBatteryPrices', 'How BackupBatteryPrices earns money, which stores pay us, and why commission never changes the order of prices.', `

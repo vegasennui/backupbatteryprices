@@ -248,7 +248,32 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
   .app-head, .app-row { grid-template-columns: minmax(0, 1fr) 72px 62px; gap: 8px; }
   .calc { padding: 14px; }
 }
+/* Photos */
+.hero-photo { position: relative; overflow: hidden; }
+.hero-photo .wrap { position: relative; }
+.hero-photo h1 { max-width: 13em; }
+.hero-photo .lede { max-width: 34em; }
+.hero-img { position: absolute; right: 0; top: 0; width: 62%; height: 410px; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%), linear-gradient(#000 55%, transparent); mask-composite: intersect; }
+.photo-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 1em 0 14px; }
+.photo-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); }
+.photo-card:hover { border-color: var(--ink-2); color: var(--ink); }
+.photo-card img { width: 100%; height: 230px; object-fit: cover; object-position: 50% 62%; }
+.photo-card b { font-size: 1.1rem; padding: 14px 18px 0; }
+.photo-card span { padding: 2px 18px 16px; color: var(--ink-2); font-size: 0.94rem; }
+.with-photo { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; align-items: center; margin-bottom: 20px; }
+.with-photo img, figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+figure { margin: 2em 0; }
+figcaption { color: var(--ink-2); font-size: 0.88rem; margin-top: 8px; }
+@media (max-width: 720px) {
+  .hero-photo { padding-top: 0; }
+  .hero-img { position: static; display: block; width: 100%; height: 170px; object-position: 50% 62%; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .photo-cards, .with-photo { grid-template-columns: 1fr; }
+  .photo-card img { height: 180px; }
+  .with-photo { gap: 0; }
+  .with-photo img { height: 170px; object-fit: cover; object-position: 50% 60%; }
+}
 @media print {
+  .hero-img { display: none; }
   .site-header, .site-footer, .disclosure, .crumbs, .tabs, .btn { display: none; }
   body { background: #fff; }
 }

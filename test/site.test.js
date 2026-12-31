@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { ALL, ADDONS, BUNDLES, STORES, SYSTEMS, STATIONS, UNITS, OLDER } from '../src/catalog.js';
 import { pickPrices, pickPartnerPrices } from '../src/collect.js';
 import { record, verdict } from '../src/history.js';
@@ -157,4 +157,13 @@ test('sizes read the way people write them', () => {
   assert.equal(size({ wh: 5000, rounded: true }), '5 kWh');
   assert.equal(analyticsTag(''), '');
   assert.ok(SYSTEMS.filter((s) => s.id.startsWith('titan-5000-classic')).every((s) => !s.v240), 'the Classic is 120V only');
+});
+
+test('every photo on the pages exists and has a size', () => {
+  let n = 0;
+  for (const html of Object.values(everyPage(load()))) {
+    for (const [, src] of html.matchAll(/(?:src="|srcset="|, )(\/photos\/[^" ]+)/g)) { n++; assert.ok(existsSync(`public${src}`), src); }
+    for (const [img] of html.matchAll(/<img[^>]*\/photos\/[^>]*>/g)) { assert.match(img, /width="\d+" height="\d+"/); assert.match(img, / alt="/); }
+  }
+  assert.ok(n > 6);
 });

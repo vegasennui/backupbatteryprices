@@ -95,8 +95,9 @@ export function fitPage(d) {
     fits: r.items.map(({ x, need }) => ({ id: x.id, name: full(x), size: size(x), price: x.price && usd(x.price), per: x.perKwh && !x.leadAcid ? round(x.perKwh) : null, stock: x.stock ?? null, checkedAt: x.price ? x.checkedAt : null, need, warn: x.warn ?? null, url: x.url, store: x.brand })),
   });
   const body = `<div class="wrap">
-<h1>Extra battery compatibility chart for power stations</h1>
-<p class="lede">Which extra batteries work with your power station, how many you can add, and what they cost today.</p>
+<div class="with-photo"><div><h1>Extra battery compatibility chart for power stations</h1>
+<p class="lede">Which extra batteries work with your power station, how many you can add, and what they cost today.</p></div>
+<img src="/photos/extra-battery-640.webp" srcset="/photos/extra-battery-640.webp 640w, /photos/extra-battery-1200.webp 1200w" sizes="(max-width: 720px) 94vw, 360px" width="1200" height="800" alt="A power station stacked on an extra battery, joined by a thick cable"></div>
 <form class="calc" data-fit data-units="${esc(JSON.stringify(rows.map(option)))}" onsubmit="return false">
   <label class="wide">Your power station
     <select name="unit"><option value="">Choose your model</option>${groups.map((g) => `<optgroup label="${g.brand}">${g.rows.map((r) => `<option value="${rows.indexOf(r)}">${esc(r.unit)}</option>`).join('')}</optgroup>`).join('')}</select>

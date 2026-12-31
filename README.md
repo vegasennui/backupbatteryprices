@@ -15,6 +15,7 @@ GitHub Actions reads prices and publishes every morning, and publishes on every 
 |---|---|
 | Products, specs, what fits what | `src/catalog.js` (battery limits belong to the power station: `UNITS`) |
 | Compatibility chart and finder | `src/fit.js` |
+| Photos (AI illustrations, no real products) | `public/photos/`, share image source `design/og.html` |
 | Stores that pay us | `src/affiliates.js` |
 | Contact address, Analytics ID | `src/site.js` |
 | Page text | `src/pages.js`, `src/guides.js`, `src/compare.js`, `src/info.js` |

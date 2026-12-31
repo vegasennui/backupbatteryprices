@@ -3,7 +3,7 @@ import { SITE } from './site.js';
 import { SOURCES } from './catalog.js';
 import { limits } from './fit.js';
 import { rank, orderable, cheapest, cheapestListed } from './data.js';
-import { page, esc, usd, round, size, full, list, month, offerTable, bestCard, bars, simpleTable, faq, cards, ext, checked, live, STOCK, num } from './html.js';
+import { page, esc, usd, round, size, full, list, month, offerTable, bestCard, bars, simpleTable, faq, cards, photoCards, ext, checked, live, STOCK, num } from './html.js';
 
 const at = (x) => `${round(x.perKwh)} per kWh`;
 const linkTo = (x) => `<a href="${esc(x.url)}" target="_blank" rel="sponsored nofollow noopener" data-store="${esc(x.brand)}" data-product="${x.id}">${esc(full(x))}</a>`;
@@ -24,7 +24,9 @@ export function homePage(d) {
     { label: 'Installed home battery', sub: '2026 average, installation included', value: INSTALLED_AVG, text: round(INSTALLED_AVG), muted: true },
   ].filter(Boolean);
   const body = `
-<section class="hero"><div class="wrap">
+<section class="hero hero-photo">
+<img class="hero-img" src="/photos/lit-house-1600.webp" srcset="/photos/lit-house-800.webp 800w, /photos/lit-house-1600.webp 1600w" sizes="(max-width: 720px) 100vw, 60vw" width="1600" height="1067" fetchpriority="high" alt="One house with its lights on, on a street where the power is out">
+<div class="wrap">
   <h1>What backup batteries cost per kWh</h1>
   <p class="lede">Add-on batteries and home backup kits from EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX, priced by what matters in an outage: how much power they store. Checked every day.</p>
   <div class="picks">
@@ -45,9 +47,11 @@ ${offerTable(systems.slice(0, 8), { detail: 'power' })}
 <p class="more"><a href="/whole-home-battery-backup/">See all ${systems.length} home backup kits</a></p>
 ${live(d.all, bars('What 1 kWh of storage costs today', ladder, `Lowest price you can order in each group. The installed figure is ${ext(SOURCES.installed, "EnergySage's average")} for the first half of 2026.`))}
 <h2>Before you buy</h2>
+${photoCards([
+    ['/battery-compatibility/', 'extra-battery', 'Which battery fits?', 'Pick your power station and see what plugs in, how many it takes and what they cost'],
+    ['/guides/what-size-battery-backup/', 'kitchen-outage', 'What size do you need?', 'Add up your fridge, furnace and lights, then see the cheapest units that cover them'],
+  ])}
 ${cards([
-    ['/battery-compatibility/', 'Which battery fits?', 'Pick your power station and see what plugs in'],
-    ['/guides/what-size-battery-backup/', 'What size do you need?', 'Add up your fridge, furnace and lights'],
     ['/guides/bundle-or-add-later/', 'Bundle or add later?', 'The same parts can cost hundreds less as a kit'],
     ['/guides/extra-battery-or-second-power-station/', 'Extra battery or second unit?', 'Sometimes a whole power station costs less'],
     ['/guides/usable-capacity/', 'How much can you use?', 'Tests got 75% to 93% of the rated storage'],

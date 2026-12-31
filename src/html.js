@@ -193,4 +193,5 @@ export const simpleTable = (head, rows, { caption = '', cls = '' } = {}) => `<di
 
 export const faq = (items) => `<section class="faq"><h2>Common questions</h2>${items.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</section>`;
 export const cards = (links) => `<div class="cards">${links.map(([href, t, d]) => `<a class="card" href="${href}"><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
+export const photoCards = (list) => `<div class="photo-cards">${list.map(([href, img, t, d]) => `<a class="photo-card" href="${href}"><img src="/photos/${img}-640.webp" width="1200" height="800" loading="lazy" alt=""><b>${t}</b><span>${d}</span></a>`).join('')}</div>`;
 export const ext = (href, label) => `<a href="${href}" rel="noopener">${label}</a>`;
