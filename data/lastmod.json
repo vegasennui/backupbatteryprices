@@ -1,6 +1,6 @@
 {
  "/": {
-  "hash": "e640540e42923080",
+  "hash": "89088abfdbf4aa6d",
   "date": "2026-12-31"
  },
  "/expansion-batteries/": {
@@ -16,7 +16,7 @@
   "date": "2026-12-29"
  },
  "/battery-compatibility/": {
-  "hash": "884f3ec3434274b2",
+  "hash": "bed926cb9165eb3a",
   "date": "2026-12-31"
  },
  "/ecoflow-extra-battery/": {
@@ -64,8 +64,8 @@
   "date": "2026-12-31"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "4dd1c722e223aee2",
-  "date": "2026-12-30"
+  "hash": "8889da0948e43d54",
+  "date": "2026-12-31"
  },
  "/guides/usable-capacity/": {
   "hash": "0b53de8480633a62",
@@ -108,8 +108,8 @@
   "date": "2026-12-21"
  },
  "/about/": {
-  "hash": "8018158a0356d7a5",
-  "date": "2026-12-19"
+  "hash": "3c922afc213bbcd7",
+  "date": "2026-12-31"
  },
  "/disclosure/": {
   "hash": "8f32fb7980405815",
