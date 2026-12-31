@@ -12,11 +12,11 @@
   "date": "2026-12-30"
  },
  "/in-stock/": {
-  "hash": "a849c509b89941f5",
-  "date": "2026-12-29"
+  "hash": "8a0386da482bbd8e",
+  "date": "2026-12-31"
  },
  "/battery-compatibility/": {
-  "hash": "b6799a92f95ca343",
+  "hash": "aeee00dfaeccfe58",
   "date": "2026-12-31"
  },
  "/ecoflow-extra-battery/": {
@@ -64,7 +64,7 @@
   "date": "2026-12-31"
  },
  "/guides/what-size-battery-backup/": {
-  "hash": "8889da0948e43d54",
+  "hash": "be3faa0075a9ef43",
   "date": "2026-12-31"
  },
  "/guides/usable-capacity/": {
@@ -72,12 +72,12 @@
   "date": "2026-12-19"
  },
  "/guides/bundle-or-add-later/": {
-  "hash": "f4c741c81a180054",
-  "date": "2026-12-30"
+  "hash": "02fe5f7379b78799",
+  "date": "2026-12-31"
  },
  "/guides/extra-battery-or-second-power-station/": {
-  "hash": "aa7e6b0a3b28f049",
-  "date": "2026-12-30"
+  "hash": "0b3fc30598f7b2cf",
+  "date": "2026-12-31"
  },
  "/guides/plug-in-vs-installed-home-battery/": {
   "hash": "82c8ba87f0e52c53",
