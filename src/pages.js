@@ -1,6 +1,7 @@
 // Home page, price lists, brand pages, the compatibility chart and the LiFePO4 pages.
 import { SITE } from './site.js';
 import { SOURCES } from './catalog.js';
+import { limits } from './fit.js';
 import { rank, orderable, cheapest, cheapestListed } from './data.js';
 import { page, esc, usd, round, size, full, list, month, offerTable, bestCard, bars, simpleTable, faq, cards, ext, checked, live, STOCK, num } from './html.js';
 
@@ -160,7 +161,7 @@ const BRANDS = [
     store: 'ecoflow', path: '/ecoflow-extra-battery/', h1: 'EcoFlow extra battery prices and what each one fits', crumb: 'EcoFlow extra batteries', title: 'EcoFlow Extra Battery: Prices, Fit and Cost per kWh',
     intro: 'EcoFlow calls its add-ons Smart Extra Batteries. Each belongs to one family, and the names are close enough to mix up.',
     notes: [
-      ['DELTA Pro, DELTA Pro 3 and DELTA Pro Ultra are three different systems.', 'Their batteries aren\'t sold as interchangeable. The DELTA Pro 3 Extra Battery is listed for the DELTA Pro 3 and DELTA 3800 Gen4.'],
+      ['DELTA Pro, DELTA Pro 3 and DELTA Pro Ultra are three different systems.', 'The DELTA Pro 3 battery does not work with the older DELTA Pro. EcoFlow says the older DELTA Pro battery does work with the DELTA Pro 3 once both have the latest firmware. The DELTA Pro Ultra has its own battery.'],
       ['The DELTA Pro Ultra and Ultra X share a battery.', 'If you move up from one to the other, your batteries move with you.'],
       ['TITAN batteries only fit TITAN units.', 'A TITAN 5000 starts with 5 kWh and goes up to 30 kWh, which is five extra batteries.'],
       ['DELTA 3 Classic, DELTA 3 Max and DELTA 3 Ultra are not on any fit list.', 'For an expandable unit, look for the “Plus” versions.'],
@@ -228,7 +229,8 @@ ${lead ? `<p class="callout">Also sold: ${linkTo(lead)}, ${usd(lead.price)} for 
 <h2>What to know before you order</h2>
 <dl class="notes">${b.notes.map(([t, x]) => `<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>
 <h2>Which ${brand} battery fits which unit</h2>
-${simpleTable(['Battery', 'Fits', 'Most per unit', 'Stock'], mine.map((x) => [esc(x.name), esc(list(x.fits)), x.max ?? 'See the store', x.stock ? STOCK[x.stock] : '—']))}
+${simpleTable(['Battery', 'Fits', 'Most you can add', 'Stock'], mine.map((x) => [esc(x.name), `${esc(list(x.fits))}${x.adapter ? `<span class="sub">With an extra cable or adapter: ${esc(list(Object.keys(x.adapter)))}</span>` : ''}`, limits(x), x.stock ? STOCK[x.stock] : '—']))}
+<p>For cables, older batteries and the most storage each unit can reach, see the <a href="/battery-compatibility/">compatibility chart</a>.</p>
 <h2>More comparisons</h2>
 ${cards(b.links)}
 </div>`;
@@ -237,41 +239,6 @@ ${cards(b.links)}
       description: `${brand} add-on battery prices per kWh, checked daily, with the power stations each one fits.${low ? ` From ${at(low)} today.` : ''}`,
     })];
   }));
-}
-
-// ---- Compatibility chart and finder
-export function fitPage(d) {
-  const stations = {};
-  for (const x of d.addons) for (const f of x.fits) (stations[`${x.brand} ${f}`] ??= { brand: x.brand, unit: f, items: [] }).items.push(x);
-  const rows = Object.values(stations).sort((a, b) => a.brand.localeCompare(b.brand) || a.unit.localeCompare(b.unit, 'en', { numeric: true }));
-  const option = (r) => ({ unit: `${r.brand} ${r.unit}`, fits: r.items.map((x) => ({ id: x.id, name: full(x), size: size(x), price: x.price && usd(x.price), per: x.perKwh && !x.leadAcid ? round(x.perKwh) : null, stock: x.stock ? STOCK[x.stock] : 'No current price', max: x.max ?? null, warn: x.warn ?? null, url: x.url, store: x.brand })) });
-  const brands = [...new Set(rows.map((r) => r.brand))];
-  const none = ['EcoFlow DELTA 3 Classic', 'EcoFlow DELTA 3 Max', 'EcoFlow DELTA 3 Ultra', 'Jackery HomePower 3000', 'Jackery Explorer 2000 v2', 'Bluetti Elite series', 'Anker SOLIX C1000 Gen 2', 'Anker SOLIX S2000'];
-  const body = `<div class="wrap">
-<h1>Which expansion battery fits your power station?</h1>
-<p class="lede">Pick your unit to see the batteries its maker lists for it, with today's price and stock.</p>
-<form class="calc" data-fit data-units="${esc(JSON.stringify(rows.map(option)))}" onsubmit="return false">
-  <label class="wide">Your power station
-    <select name="unit"><option value="">Choose your model</option>${brands.map((b) => `<optgroup label="${b}">${rows.map((r, i) => (r.brand === b ? `<option value="${i}">${esc(r.unit)}</option>` : '')).join('')}</optgroup>`).join('')}</select>
-  </label>
-  <div class="calc-out" data-out aria-live="polite"></div>
-</form>
-<h2>The full chart</h2>
-${simpleTable(['Power station', 'Batteries that fit', 'Most per unit'], rows.map((r) => [`<b>${esc(r.brand)}</b> ${esc(r.unit)}`, r.items.map((x) => `${esc(x.name)} (${size(x)})${x.warn ? `<span class="sub">${esc(x.warn)}</span>` : ''}`).join('<br>'), [...new Set(r.items.map((x) => x.max ?? 'See the store'))].join('<br>')]), { cls: 'fit-table' })}
-<h2>Common mix-ups</h2>
-<ul>
-<li><b>“Plus” often means expandable.</b> The EcoFlow DELTA 3 Max and the DELTA 3 Max Plus look alike, but only the Plus is on a battery's fit list.</li>
-<li><b>Version 2 isn't version 1.</b> Jackery's Battery Pack 1000 Plus fits the first Explorer 1000 Plus, not the HomePower 1000 Plus v2.</li>
-<li><b>One battery name can cover several versions.</b> Bluetti sells the B300K in separate versions for the Apex, AC200L/AC300 and AC500.</li>
-</ul>
-<p>We found no expansion battery listed for ${list(none.map(esc))}.</p>
-<p class="hint">From each maker's product pages, read in December 2026. Check the store listing names your exact model before you pay. Spotted a mistake? <a href="mailto:${SITE.email}">Tell us</a>.</p>
-</div>`;
-  return page({
-    path: '/battery-compatibility/', body, crumbs: [['Which battery fits?', '/battery-compatibility/']], headline: 'Which expansion battery fits your power station?',
-    title: 'Expansion Battery Compatibility Chart: EcoFlow, Jackery, Bluetti',
-    description: `Find the extra battery that fits your power station. Covers ${rows.length} EcoFlow, Jackery, Bluetti, Goal Zero and Anker SOLIX models, with daily prices.`,
-  });
 }
 
 // ---- Bare LiFePO4 batteries

@@ -49,16 +49,21 @@ document.querySelectorAll('[data-fit]').forEach((form) => {
     if (form.elements.unit.value === '' || !u) { out.replaceChildren(); return; }
     const list = el('ul', '', { className: 'fits' });
     for (const x of u.fits) {
-      const key = Object.keys(STOCK).find((k) => STOCK[k] === x.stock);
+      const fresh = x.checkedAt && !isStale(x.checkedAt);
       const li = el('li');
-      li.append(el('b', x.name), el('span', ` ${x.size}${x.price ? `, ${x.price}` : ''}${x.per ? ` (${x.per} per kWh)` : ''} `));
-      if (key) li.append(stockChip(key));
-      if (x.max) li.append(el('span', `Up to ${x.max} per unit.`, { className: 'sub' }));
-      if (x.warn) li.append(el('span', x.warn, { className: 'sub' }));
+      li.append(el('b', x.name), el('span', ` ${x.size}${fresh ? `, ${x.price}${x.per ? ` (${x.per} per kWh)` : ''}` : ''} `));
+      if (fresh) li.append(stockChip(x.stock));
       li.append(storeLink(`See at ${x.store}`, x));
+      if (x.need) li.append(el('span', `Needs ${x.need}.`, { className: 'sub' }));
+      if (x.warn) li.append(el('span', x.warn, { className: 'sub' }));
       list.append(li);
     }
-    out.replaceChildren(el('p', `${u.fits.length === 1 ? 'One battery is' : `${u.fits.length} batteries are`} listed for the ${u.unit}:`), list);
+    const n = u.fits.length;
+    const most = u.add === 1 ? 'one extra battery' : `up to ${u.add} extra batteries`;
+    const parts = [el('p', u.add ? `The ${u.unit} takes ${most}${u.most ? `, for ${u.most} in all` : ''}.${u.addNote ? ` ${u.addNote}.` : ''}` : `Check the store page for how many batteries the ${u.unit} takes.`)];
+    if (n) parts.push(el('p', n === 1 ? 'This one works with it:' : 'These work with it:', { className: 'sub-head' }), list);
+    if (u.older) parts.push(el('p', `It ${n ? 'also ' : ''}works with ${u.older}. EcoFlow's US store no longer sells ${/ and /.test(u.older) ? 'them' : 'it'} new.`));
+    out.replaceChildren(...parts);
   };
   form.addEventListener('change', run);
   run();

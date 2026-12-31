@@ -89,7 +89,7 @@ export const ABOUT_DATA = {
 };
 const line = (x) => ({
   type: KIND[x.kind], brand: x.brand, name: x.name, rated_kwh: Math.round(x.wh) / 1000, price: x.price, price_per_kwh: Math.round(x.perKwh),
-  ...(x.fits ? { fits: x.fits } : {}), ...(x.watts ? { output_watts: x.watts } : {}), ...(x.v240 !== undefined ? { has_240v: x.v240 } : {}),
+  ...(x.fits ? { fits: x.fits } : {}), ...(x.adapter ? { fits_with_extra_part: x.adapter } : {}), ...(x.watts ? { output_watts: x.watts } : {}), ...(x.v240 !== undefined ? { has_240v: x.v240 } : {}),
   ...(x.volts ? { volts: x.volts, amp_hours: x.ah } : {}), stock: STOCK[x.stock].toLowerCase(),
   page: SITE.url + PAGE_OF[x.kind], checked_at: x.checkedAt, valid_until: until(x.checkedAt),
 });

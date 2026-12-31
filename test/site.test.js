@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ALL, ADDONS, BUNDLES, STORES, SYSTEMS } from '../src/catalog.js';
+import { ALL, ADDONS, BUNDLES, STORES, SYSTEMS, STATIONS, UNITS, OLDER } from '../src/catalog.js';
 import { pickPrices, pickPartnerPrices } from '../src/collect.js';
 import { record, verdict } from '../src/history.js';
 import { loadItems, rank, orderable, cheapest } from '../src/data.js';
 import { storeLink } from '../src/affiliates.js';
 import { kwh, size, analyticsTag } from '../src/html.js';
-import { homePage, addonsPage, systemsPage, stockPage, brandPages, fitPage, diyPages } from '../src/pages.js';
+import { homePage, addonsPage, systemsPage, stockPage, brandPages, diyPages } from '../src/pages.js';
+import { fitPage, stations, limit } from '../src/fit.js';
 import { guidePages } from '../src/guides.js';
 import { comparePages } from '../src/compare.js';
 import { infoPages, dataFiles } from '../src/info.js';
@@ -113,6 +114,32 @@ test('every page is complete and links only to pages that exist', () => {
     for (const [tag] of html.matchAll(/<a [^>]*data-store[^>]*>/g)) assert.match(tag, /rel="sponsored nofollow noopener"/);
     for (const [, s] of html.matchAll(/ld\+json">(.*?)<\/script>/g)) JSON.parse(s);
   }
+});
+
+test('battery limits follow the power station, not the battery', () => {
+  const d = load(), rows = stations(d), of = (unit) => rows.find((r) => r.unit === unit), big = d.get('delta-2-max-eb');
+  // EcoFlow: one extra battery on a DELTA 2, two on a DELTA 2 Max. We had this wrong until December 30, 2026.
+  assert.equal(limit(big, 'DELTA 2'), 1); assert.equal(limit(big, 'DELTA 2 Max'), 2);
+  // Totals the makers publish: 2-6, 1-5, 2-10, 3-11, 4-12, 4-12, 6-30 kWh and 858 Wh.
+  for (const [unit, most] of [['DELTA 2 Max', 6144], ['DELTA 3', 5120], ['DELTA 3 Plus', 5120], ['DELTA 3 Max Plus', 10240], ['DELTA 3 Ultra Plus', 11264], ['DELTA 3800 Gen4', 11955], ['DELTA Pro 3', 12288], ['DELTA Pro', 10800], ['DELTA Pro Ultra', 30720], ['DELTA Pro Ultra X', 61440], ['TITAN 5000', 30000], ['RIVER 3 Plus', 858], ['E10', 30720],
+    // Bluetti: 99.84 kWh is three Apex 200s with 18 batteries, and an AC200L reaches 12,288 Wh.
+    ['Apex 200', 99840 / 3], ['Apex 300', 33484.8], ['AC200L', 12288], ['AC300', 20480], ['AC500', 30720]]) assert.equal(Math.round(of(unit).most * 10) / 10, most, unit);
+  // Older DELTA Pro batteries work with the Pro 3. The reverse does not.
+  assert.deepEqual(of('DELTA Pro 3').older, ['delta-pro']); assert.equal(of('DELTA Pro').items.length, 0);
+  for (const x of ADDONS) assert.ok(!Object.keys(x.adapter ?? {}).some((u) => x.fits.includes(u)), x.id);
+  for (const [store, units] of Object.entries(UNITS)) for (const [unit, f] of Object.entries(units)) {
+    assert.ok(rows.some((r) => r.store === store && r.unit === unit), `${unit} is in no fit list`);
+    for (const k of f.older ?? []) assert.ok(OLDER[k], k);
+    const same = [...SYSTEMS, ...STATIONS].find((m) => m.store === store && m.name === unit);
+    if (same && f.wh) assert.equal(f.wh, same.wh, unit);
+  }
+});
+
+test('the compatibility chart lists every power station with a link and price', () => {
+  const d = load(), html = fitPage(d);
+  for (const r of stations(d)) assert.ok(html.includes(`<th scope="row">${r.unit}<`), r.unit);
+  for (const x of d.addons) assert.ok(html.includes(`data-product="${x.id}"`), x.id);
+  assert.equal((html.match(/<section id="/g) ?? []).length, Object.keys(UNITS).length);
 });
 
 test('the public data file states its age and how we earn', () => {

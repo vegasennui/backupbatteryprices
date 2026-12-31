@@ -111,6 +111,18 @@ tbody th { font-weight: 400; }
 .versus tbody th { width: 26%; }
 .versus { table-layout: fixed; margin-bottom: 14px; }
 .good { color: var(--good); }
+/* Compatibility chart */
+.jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
+.jump a { padding: 7px 13px; border: 1px solid #b9c3d6; border-radius: 7px; background: var(--card); text-decoration: none; font-size: 0.95rem; }
+.jump a:hover { border-color: var(--bar); }
+.fit-table th, .fit-table td { vertical-align: top; }
+.fit-table tbody th { width: 21%; }
+.fit-table td:nth-child(3), .fit-table td:nth-child(4) { width: 17%; }
+.fit-list { list-style: none; margin: 0; padding: 0; }
+.fit-list li { margin: 0; }
+.fit-list li + li { margin-top: 9px; }
+.fit-size { color: var(--ink-2); }
+.fit-price { white-space: nowrap; margin-left: 6px; }
 .empty, .callout { background: var(--card); border-left: 4px solid var(--charge); padding: 14px 18px; }
 
 /* Bars */
@@ -220,6 +232,15 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
   .math th { grid-column: 1 / -1; }
   .math td::before { content: attr(data-label); display: block; font-size: 0.84rem; color: var(--ink-2); }
   .simple th, .simple td { padding: 9px 10px; }
+  .fit-table thead { display: none; }
+  .fit-table, .fit-table tbody { display: block; }
+  .fit-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  .fit-table tbody th, .fit-table td { display: block; padding: 0; border: 0; }
+  .fit-table tbody th, .fit-table td:nth-child(3), .fit-table td:nth-child(4) { width: auto; }
+  .fit-table tbody th, .fit-table td:nth-child(2) { grid-column: 1 / -1; }
+  .fit-table tbody th { font-size: 1.08rem; }
+  .fit-table td:nth-child(n+3)::before { content: attr(data-label); display: block; font-size: 0.84rem; color: var(--ink-2); }
+  .fit-price { margin-left: 0; }
   .versus .stock { white-space: normal; border-radius: 6px; padding: 2px 6px; font-size: 0.8rem; line-height: 1.3; }
   .versus .btn { white-space: normal; padding: 8px 10px; text-align: center; }
   .bar-row { grid-template-columns: 1fr; gap: 4px; }

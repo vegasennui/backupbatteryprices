@@ -13,7 +13,8 @@ GitHub Actions reads prices and publishes every morning, and publishes on every 
 
 | To change | Edit |
 |---|---|
-| Products, specs, what fits what | `src/catalog.js` |
+| Products, specs, what fits what | `src/catalog.js` (battery limits belong to the power station: `UNITS`) |
+| Compatibility chart and finder | `src/fit.js` |
 | Stores that pay us | `src/affiliates.js` |
 | Contact address, Analytics ID | `src/site.js` |
 | Page text | `src/pages.js`, `src/guides.js`, `src/compare.js`, `src/info.js` |

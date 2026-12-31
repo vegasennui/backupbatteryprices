@@ -5,6 +5,7 @@
 //   wh       storage as the maker rates it, in watt-hours
 //   watts    continuous AC output; v240: one box puts out 120V and 240V
 //   fits     for add-on batteries: the power stations the maker says it works with
+//   adapter  power stations it also works with, and the extra part each one needs
 //   rounded  the maker only publishes a rounded size
 // Specs were read on the makers' own product pages on December 19, 2026.
 
@@ -24,13 +25,15 @@ const one = (store, id, name, wh, watts, handle, sku, more = {}) => ({ kind: 'st
 const diy = (store, id, name, volts, ah, handle, sku, more = {}) => ({ kind: 'diy', store, id, name, volts, ah, wh: Math.round(volts * ah), handle, sku, ...more });
 
 // ---- Add-on (expansion) batteries: no inverter, they plug into a power station.
+const SMART = "EcoFlow's Smart Generator Adapter, sold separately";
+const XT150 = "the XT150 output cable from EcoFlow's Alternator Charger";
 export const ADDONS = [
   add('ecoflow', 'river-3-plus-eb300', 'RIVER 3 Plus Extra Battery 300', 286, 'river-3-plus-smart-extra-battery', 'EFEB300', ['RIVER 3 Plus'], { max: 1 }),
   add('ecoflow', 'river-3-plus-eb600', 'RIVER 3 Plus Extra Battery 600', 572, 'river-3-plus-smart-extra-battery', 'EFEB600', ['RIVER 3 Plus'], { max: 1 }),
-  add('ecoflow', 'delta-3-eb', 'DELTA 3 Series Extra Battery', 1024, 'delta-3-series-smart-extra-battery', 'EFDELTA3P-EB', ['DELTA 3', 'DELTA 3 Plus']),
+  add('ecoflow', 'delta-3-eb', 'DELTA 3 Series Extra Battery', 1024, 'delta-3-series-smart-extra-battery', 'EFDELTA3P-EB', ['DELTA 3', 'DELTA 3 Plus'], { adapter: { 'DELTA 3 Max Plus': SMART, 'DELTA 3 Ultra Plus': SMART } }),
   add('ecoflow', 'delta-3-max-plus-eb', 'DELTA 3 Max Plus Extra Battery', 2048, 'delta-3-max-plus-smart-extra-battery', 'EFD3MP-EB', ['DELTA 3 Max Plus', 'DELTA 3 Ultra Plus', 'DELTA 3800 Gen4']),
-  add('ecoflow', 'delta-2-max-eb', 'DELTA 2 Max Extra Battery', 2048, 'delta-2-max-smart-extra-battery', 'EFDELTA2MaxEB', ['DELTA 2 Max', 'DELTA 2', 'DELTA Max'], { max: 2 }),
-  add('ecoflow', 'delta-pro-3-eb', 'DELTA Pro 3 Extra Battery', 4096, 'delta-pro-3-extra-battery', 'EFDELTAPRO3EB', ['DELTA Pro 3', 'DELTA 3800 Gen4'], { max: 2 }),
+  add('ecoflow', 'delta-2-max-eb', 'DELTA 2 Max Extra Battery', 2048, 'delta-2-max-smart-extra-battery', 'EFDELTA2MaxEB', ['DELTA 2 Max', 'DELTA 2', 'DELTA Max', 'DELTA 3', 'DELTA 3 Plus'], { adapter: { 'DELTA 3 Max Plus': SMART, 'DELTA 3 Ultra Plus': SMART } }),
+  add('ecoflow', 'delta-pro-3-eb', 'DELTA Pro 3 Extra Battery', 4096, 'delta-pro-3-extra-battery', 'EFDELTAPRO3EB', ['DELTA Pro 3', 'DELTA 3800 Gen4', 'DELTA 3 Max Plus', 'DELTA 3 Ultra Plus'], { adapter: { 'DELTA 3': XT150, 'DELTA 3 Plus': XT150 } }),
   add('ecoflow', 'delta-pro-ultra-eb', 'DELTA Pro Ultra Series Extra Battery', 6144, 'delta-pro-ultra-x-smart-extra-battery', 'EFDELTAPROUXEB', ['DELTA Pro Ultra', 'DELTA Pro Ultra X']),
   add('ecoflow', 'titan-battery', 'TITAN Battery 5kWh', 5000, 'titan-extra-battery', 'EFTITANEB5kWh-US', ['TITAN 5000', 'TITAN 5000 Plus', 'TITAN 5000 Classic'], { rounded: true, max: 5 }),
   add('jackery', 'battery-pack-1000-plus', 'Battery Pack 1000 Plus', 1264, 'jackery-battery-pack-1000-plus', '21-0008-000001', ['Explorer 1000 Plus'], { warn: 'Does not fit the HomePower 1000 Plus v2.' }),
@@ -38,10 +41,10 @@ export const ADDONS = [
   add('jackery', 'battery-pack-3600-plus', 'Battery Pack 3600 Plus', 3584, 'jackery-battery-pack-3600', '21-0008-000034', ['HomePower 3600 Plus', 'HomePower 3600 Pro Max'], { max: 5 }),
   add('jackery', 'battery-pack-5000-plus', 'Battery Pack 5000 Plus', 5040, 'jackery-battery-pack-5000-plus', '21-0008-000024', ['Explorer 5000 Plus'], { max: 5 }),
   add('bluetti', 'b300k-apex', 'B300K for Apex 300/200', 2764.8, 'apex-300-b300k-expansion-battery', 'B300K2-UN-GY-BL-SPFUS-00', ['Apex 300', 'Apex 200'], { max: 6 }),
-  add('bluetti', 'b300k-ac', 'B300K for AC200L/AC300', 2764.8, 'b300k', null, ['AC200L', 'AC300']),
+  add('bluetti', 'b300k-ac', 'B300K for AC200L/AC300', 2764.8, 'b300k', null, ['AC200L', 'AC200MAX', 'AC300']),
   add('bluetti', 'b300k-ac500', 'B300K for AC500', 2764.8, 'bluetti-b300k-expansion-battery-2-764-8wh-for-ac500', 'B300K-2-05-SPFUS-00', ['AC500']),
   add('bluetti', 'b500k-apex-2', '2 × B500K for Apex 300/200', 10240, 'b500k-2-for-apex-300', 'B500K2-2-07-SPFUS-00', ['Apex 300', 'Apex 200'], { units: 2, max: 6 }),
-  add('bluetti', 'b500k-ac', 'B500K for AC300/AC200L', 5120, 'b500k-for-ac300-ac200l', 'B500K1-UN-GY-SPFUS-00', ['AC200L', 'AC300']),
+  add('bluetti', 'b500k-ac', 'B500K for AC300/AC200L', 5120, 'b500k-for-ac300-ac200l', 'B500K1-UN-GY-SPFUS-00', ['AC200L', 'AC200MAX', 'AC300']),
   add('bluetti', 'b500k-ac500', 'B500K for AC500', 5120, 'b500k-for-ac500', 'B500K1-2-01-SPFUS-00', ['AC500']),
   add('bluetti', 'bc200', 'BC200 (BlueCell 200)', 2016, 'bluetti-bluecell-200-battery', 'BLC200-UA-GW-ID-SPFUS-00', ['FridgePower'], { max: 3 }),
   add('goalzero', 'tank-pro-4000', 'Tank PRO 4000', 3994, 'tank-pro-4000-lifepo4-battery', '23110', ['Yeti PRO 4000'], { max: 4 }),
@@ -49,8 +52,56 @@ export const ADDONS = [
   add('anker', 'bp2000-gen2', 'BP2000 Expansion Battery (Gen 2)', 2048, 'c2000-gen2-expansion-battery', 'A17831A1-85', ['C2000 Gen 2'], { max: 1, warn: 'Does not fit the F2000.' }),
   add('anker', 'bp3800', 'BP3800 Expansion Battery', 3840, 'bp3800-expansion-battery', 'A1790111-85', ['F3800', 'F3800 Plus'], { max: 6 }),
   add('anker', 'bp5000', 'BP5000 Expansion Battery', 5024, 'expansion-battery-for-s5000', 'AS5101A1-85', ['S5000'], { max: 5 }),
-  add('anker', 'b6000', 'B6000 Battery Module', 6144, 'b6000-battery-module', 'A17E1141-85', ['E10'], { max: 5 }),
+  add('anker', 'b6000', 'B6000 Battery Module', 6144, 'b6000-battery-module', 'A17E1141-85', ['E10']),
 ];
+
+// ---- What each power station takes. The limit belongs to the power station, not the battery:
+// the same DELTA 2 Max battery goes one to a DELTA 2 and two to a DELTA 2 Max.
+//   wh       storage built in
+//   add      most extra batteries it takes, on top of what it comes with
+//   most     most storage in all, where it isn't wh + add x its largest battery
+//   older    batteries that also work but the maker no longer sells new (see OLDER)
+// EcoFlow's were read on its compatibility, support and product pages on December 30, 2026,
+// Bluetti's the same day in the questions on its B500K page and on the Apex 200 page.
+// Leave a figure out if the maker doesn't state it.
+const TWO = 'A second one needs the Extra Battery Expansion Adapter';
+export const UNITS = {
+  ecoflow: {
+    'RIVER 3 Plus': { wh: 286, add: 1 },
+    'DELTA 2': { wh: 1024, add: 1, older: ['delta-2', 'delta-max'] },
+    'DELTA 2 Max': { wh: 2048, add: 2, older: ['delta-max'] },
+    'DELTA Max': { add: 2, older: ['delta-max'] },
+    'DELTA 3': { wh: 1024, add: 1, older: ['delta-2'] },
+    'DELTA 3 Plus': { wh: 1024, add: 1, older: ['delta-2'] },
+    'DELTA 3 Max Plus': { wh: 2048, add: 2, addNote: TWO },
+    'DELTA 3 Ultra Plus': { wh: 3072, add: 2, addNote: TWO },
+    'DELTA 3800 Gen4': { wh: 3763, add: 2, addNote: TWO },
+    'DELTA Pro': { wh: 3600, add: 2, most: 10800, older: ['delta-pro'] },
+    'DELTA Pro 3': { wh: 4096, add: 2, older: ['delta-pro'] },
+    'DELTA Pro Ultra': { wh: 6144, add: 4, addNote: 'That makes 5, counting the one it comes with' },
+    'DELTA Pro Ultra X': { wh: 12288, add: 8, addNote: 'That makes 10, counting the two it comes with' },
+    'TITAN 5000': { wh: 5000, add: 5, rounded: true },
+    'TITAN 5000 Plus': { wh: 5000, add: 5, rounded: true },
+    'TITAN 5000 Classic': { wh: 5000, add: 5, rounded: true },
+  },
+  jackery: {
+    'Explorer 5000 Plus': { wh: 5040 }, 'HomePower 1000 Plus v2': { wh: 1024 }, 'HomePower 2000 Plus v2': { wh: 2048 },
+    'HomePower 3600 Plus': { wh: 3584 }, 'HomePower 3600 Pro Max': { wh: 3584 },
+  },
+  bluetti: {
+    'Apex 300': { wh: 2764.8, add: 6 }, 'Apex 200': { wh: 2560, add: 6 }, FridgePower: { wh: 2016 },
+    AC200L: { wh: 2048, add: 2 }, AC200MAX: { wh: 2048, add: 2 },
+    AC300: { wh: 0, add: 4, addNote: 'It needs at least one to work' }, AC500: { wh: 0, add: 6, addNote: 'It needs at least one to work' },
+  },
+  goalzero: { 'Yeti PRO 4000': { wh: 3994 } },
+  anker: {
+    'C2000 Gen 2': { wh: 2048 }, F3800: { wh: 3840 }, 'F3800 Plus': { wh: 3840 }, S5000: { wh: 5024 },
+    E10: { wh: 6144, add: 4, addNote: 'That makes 5, counting the one it comes with' },
+  },
+};
+export const OLDER = {
+  'delta-2': 'the DELTA 2 Extra Battery (1 kWh)', 'delta-max': 'the DELTA Max Extra Battery (2 kWh)', 'delta-pro': 'the DELTA Pro Extra Battery (3.6 kWh)',
+};
 
 // ---- Home backup systems: inverter plus battery, sold as one kit.
 export const SYSTEMS = [
@@ -232,6 +283,11 @@ export const INSTALLED = [
 ];
 
 export const SOURCES = {
+  fitPages: 'https://www.ecoflow.com/us/delta-3-max-plus-portable-power-station/compatibility',
+  fitUltra: 'https://www.ecoflow.com/us/delta-3-ultra-plus-portable-power-station/compatibility',
+  fitFaq: 'https://www.ecoflow.com/us/support/faq?category=ecoflow-delta-3-plus',
+  fitGuide: 'https://us.ecoflow.com/pages/smart-extra-batteries',
+  fitBluetti: 'https://www.bluettipower.com/products/b500k-for-ac300-ac200l',
   usable: 'https://www.outdoorgearlab.com/topics/camping-and-hiking/best-power-station',
   installed: 'https://www.energysage.com/energy-storage/how-much-do-batteries-cost/',
   irs: 'https://www.irs.gov/newsroom/faqs-for-modification-of-sections-25c-25d-25e-30c-30d-45l-45w-and-179d-under-public-law-119-21-139-stat-72-july-4-2025-commonly-known-as-the-one-big-beautiful-bill-obbb',
