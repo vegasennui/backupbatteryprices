@@ -1,9 +1,9 @@
 {
  "ecoflow": {
-  "checkedAt": "2026-12-31T20:10:49.743Z",
+  "checkedAt": "2027-01-01T20:26:38.379Z",
   "items": {
    "river-3-plus-eb300": {
-    "price": 149,
+    "price": 159,
     "available": true,
     "v": 41636536942665
    },
@@ -54,30 +54,30 @@
     "v": 55913028911177
    },
    "titan-5000": {
-    "price": 3199,
+    "price": 3299,
     "available": true,
     "v": 55912975138889,
     "later": true
    },
    "titan-5000-10": {
-    "price": 5029,
+    "price": 5129,
     "available": true,
     "v": 55912975171657,
     "later": true
    },
    "titan-5000-10-panel": {
-    "price": 6169,
+    "price": 6269,
     "available": true,
     "v": 67791660744777,
     "later": true
    },
    "titan-5000-plus": {
-    "price": 3699,
+    "price": 3799,
     "available": true,
     "v": 55912999944265
    },
    "titan-5000-plus-10": {
-    "price": 5799,
+    "price": 5899,
     "available": true,
     "v": 55912999977033
    },
@@ -87,7 +87,7 @@
     "v": 40758830071881
    },
    "delta-pro-ultra-12": {
-    "price": 6499,
+    "price": 6599,
     "available": false,
     "v": 41748275626057
    },
@@ -115,12 +115,12 @@
     "later": true
    },
    "delta-pro-3": {
-    "price": 2799,
+    "price": 2699,
     "available": false,
     "v": 41385721004105
    },
    "delta-pro-3-8": {
-    "price": 4698,
+    "price": 4499,
     "available": false,
     "v": 41385721036873
    },
@@ -156,7 +156,7 @@
    },
    "delta-3-ultra-plus": {
     "price": 1699,
-    "available": true,
+    "available": false,
     "v": 55612118532169
    },
    "kit-delta-3-ultra-plus": {
@@ -187,7 +187,7 @@
   }
  },
  "jackery": {
-  "checkedAt": "2026-12-31T20:10:52.029Z",
+  "checkedAt": "2027-01-01T20:26:40.692Z",
   "items": {
    "battery-pack-1000-plus": {
     "price": 599,
@@ -282,7 +282,7 @@
   }
  },
  "bluetti": {
-  "checkedAt": "2026-12-31T20:10:57.672Z",
+  "checkedAt": "2027-01-01T20:26:46.479Z",
   "items": {
    "b300k-apex": {
     "price": 1199,
@@ -407,7 +407,7 @@
   }
  },
  "goalzero": {
-  "checkedAt": "2026-12-31T20:11:03.189Z",
+  "checkedAt": "2027-01-01T20:26:52.688Z",
   "items": {
    "tank-pro-4000": {
     "price": 1999.95,
@@ -447,7 +447,7 @@
   }
  },
  "litime": {
-  "checkedAt": "2026-12-31T20:11:08.785Z",
+  "checkedAt": "2027-01-01T20:26:58.826Z",
   "items": {
    "lt-12-100": {
     "price": 335.99,
@@ -522,7 +522,7 @@
   }
  },
  "redodo": {
-  "checkedAt": "2026-12-31T20:11:11.073Z",
+  "checkedAt": "2027-01-01T20:27:01.123Z",
   "items": {
    "rd-12-100": {
     "price": 242.99,
@@ -602,7 +602,7 @@
   }
  },
  "anker": {
-  "checkedAt": "2026-12-31T20:11:17.896Z",
+  "checkedAt": "2027-01-01T20:27:07.446Z",
   "items": {
    "bp2000-gen2": {
     "price": 749.99,
